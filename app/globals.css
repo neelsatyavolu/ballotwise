@@ -392,13 +392,14 @@ main { flex: 1 0 auto; }
   .contents li { break-inside: avoid; padding: 2px 0; }
 
   /* My ballot */
-  .ballot-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 32px; padding-bottom: 24px; }
+  .ballot-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 32px; }
   .ballot-head h1 { grid-column: 1; }
   .ballot-head .addr { grid-column: 1; color: var(--muted); font-size: 15px; }
   .tally { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: 32px; text-align: right; }
   .tally b { display: block; font-size: 40px; font-weight: 800; font-stretch: 75%; line-height: 1; }
   .tally span { font-size: 13px; color: var(--muted); }
   .ballot-status { margin: 12px 0 0; }
+  .ballot-status:empty { display: none; }
   .ballot-status .progress-row { display: flex; gap: 12px; align-items: center; }
   .ballot-status .progress-row .spinner { margin-top: 0; }
   .election { margin-top: 32px; }
@@ -411,7 +412,7 @@ main { flex: 1 0 auto; }
   .countdown { font-size: 44px; font-weight: 800; font-stretch: 75%; line-height: 1; white-space: nowrap; }
   .countdown small { font-size: 14px; font-weight: 500; font-stretch: 100%; color: var(--band-muted); margin-left: 6px; }
   .election .tabs { margin: 16px 0 0; width: 100%; }
-  .election .race-grid { margin-top: 16px; border-top: 1px solid var(--rule); }
+  .election .race-grid { margin-top: 16px; }
   .election .tabs + .race-grid { margin-top: 12px; }
   .election-note { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 72ch; }
   .offer { max-width: min(480px, calc(100vw - 32px)); margin: auto; padding: 0 24px 24px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); }
@@ -433,12 +434,13 @@ main { flex: 1 0 auto; }
   .fold-row:hover .fold-action { text-decoration-thickness: 2px; }
   .fold-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .fold-action { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .fold-grid { margin-top: 16px; border-top: 1px solid var(--rule); }
-  .alert-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 24px; padding: 12px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; }
+  .fold-grid { margin-top: 16px; }
+  .alert-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 24px 0; padding: 12px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; }
   .alert-line .btn { min-height: 40px; }
   .past-election { margin-top: 20px; }
   .past-election .election-head { background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); padding: 12px 20px; }
   .past-election .election-head h2 { font-size: 22px; }
+  .past-election .race-grid { margin-top: 12px; }
   .past-election .election-date { color: var(--muted); }
   .ballot-empty { margin-top: 32px; padding: 24px; background: var(--sheet); border: 1px solid var(--ink); display: grid; gap: 8px; max-width: var(--read); }
   .ballot-empty h2 { font-size: 22px; }
@@ -520,8 +522,9 @@ main { flex: 1 0 auto; }
   .interview-note { margin: -10px 0 20px; padding: 12px 16px; border: 1px solid var(--rule); background: var(--sheet); }
 
   /* Contest panels on My ballot: a hairline grid of numbered panels. */
-  .race-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); border-left: 1px solid var(--rule); }
-  .race-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 152px; padding: 16px 20px 20px; background: var(--sheet); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transition: background-color 0.15s; }
+  .race-grid { list-style: none; margin: 0; padding: 1px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1px; }
+  .race-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 152px; padding: 16px 20px 20px; background: var(--sheet); box-shadow: 0 0 0 1px var(--rule); transition: background-color 0.15s; }
+  /* Each panel draws its own 1px outline; in the 1px gap neighbours' outlines meet as one hairline, and empty grid cells stay unruled. */
   .race-card:hover { background: color-mix(in srgb, var(--paper) 40%, var(--sheet)); }
   .race-card.done, .race-card.past { background: var(--paper); min-height: 0; }
   .race-card.done .card-title { color: var(--muted); }
