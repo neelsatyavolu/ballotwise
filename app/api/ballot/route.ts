@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth/session";
 import { lookUpDistricts } from "@/lib/ballot/census";
-import { electionToday, shouldLookAhead, splitElections } from "@/lib/ballot/schedule";
+import { electionToday, nextElectionDate, shouldLookAhead, splitElections } from "@/lib/ballot/schedule";
 import { getBallot, saveBallot, setBallotStatus } from "@/lib/ballot/store";
 import { db, enqueue, enqueueAlignment } from "@/lib/env";
 import { activeGrokSession } from "@/lib/grok/session";
@@ -20,7 +20,7 @@ export async function GET() {
   // Once every election on the ballot has passed, look for the next ones this address votes in.
   const now = Date.now();
   const { upcoming, past } = splitElections(guides, electionToday(now));
-  const lookAhead = found && shouldLookAhead({ status: found.status, upcomingCount: upcoming.length, latestPast: past[0]?.electionDate ?? null, lastSearchedAt: found.updatedAt, now });
+  const lookAhead = found && shouldLookAhead({ status: found.status, upcomingCount: upcoming.length, nextUpcoming: nextElectionDate(upcoming), latestPast: past[0]?.electionDate ?? null, lastSearchedAt: found.updatedAt, now });
   if (lookAhead) {
     await setBallotStatus(database, user.id, "finding", null, now);
     await enqueue([{ type: "ballot", userId: user.id }]);

@@ -130,6 +130,9 @@ A neutral grey-paper palette with a single map green.
 - **Muted** (`muted`): secondary text and labels. **Rule** (`rule`): hairlines between rows and panels. **Field Line** (`field-line`): input, chip and source-tag borders, dashed working rules.
 - **Danger** (`danger`): errors and destructive buttons only.
 
+### Dark
+Follows the system setting (`prefers-color-scheme: dark` in `app/globals.css`); there is no toggle. The same roles invert: paper `#131513`, sheet `#1b1e1b`, ink `#eceeea`, green lightens to `#7fcb9c` with dark text on green buttons. Bands go pure black with a 1px `band-edge` hairline so they still read on the dark ground, and the open tab (`select`) turns light, since black would barely show. Never hard-code a colour in a component; every colour must come from a token so both themes work.
+
 ### Named Rules
 **The No Party Color Rule.** No hue ever maps to a candidate or party in the voter guide. Party is text only, in muted grey.
 

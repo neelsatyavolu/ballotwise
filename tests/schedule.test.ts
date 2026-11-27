@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { electionToday, LOOK_AHEAD_MS, shouldLookAhead, splitElections } from "../lib/ballot/schedule";
+import { electionToday, FAR_RECHECK_MS, LOOK_AHEAD_MS, shouldLookAhead, splitElections } from "../lib/ballot/schedule";
 
 const g = (id: string, electionDate: string | null) => ({ id, electionDate });
 
@@ -26,14 +26,14 @@ describe("splitElections", () => {
 
 describe("shouldLookAhead", () => {
   const now = Date.UTC(2026, 10, 27, 20);
-  const base = { status: "ready" as const, upcomingCount: 0, latestPast: "2026-11-03", lastSearchedAt: Date.UTC(2026, 9, 1), now };
+  const base = { status: "ready" as const, upcomingCount: 0, nextUpcoming: null, latestPast: "2026-11-03", lastSearchedAt: Date.UTC(2026, 9, 1), now };
 
   it("searches once every election has passed since the last search", () => {
     expect(shouldLookAhead(base)).toBe(true);
   });
 
-  it("never searches while races are still upcoming or a search is running or failed", () => {
-    expect(shouldLookAhead({ ...base, upcomingCount: 1 })).toBe(false);
+  it("never searches while a search is running or failed, or while the next election is near", () => {
+    expect(shouldLookAhead({ ...base, upcomingCount: 1, nextUpcoming: "2026-12-15" })).toBe(false);
     expect(shouldLookAhead({ ...base, status: "finding" })).toBe(false);
     expect(shouldLookAhead({ ...base, status: "failed" })).toBe(false);
   });
@@ -47,5 +47,11 @@ describe("shouldLookAhead", () => {
   it("rechecks weekly for a ballot that has never had races", () => {
     expect(shouldLookAhead({ ...base, latestPast: null, lastSearchedAt: now - 1000 })).toBe(false);
     expect(shouldLookAhead({ ...base, latestPast: null, lastSearchedAt: now - LOOK_AHEAD_MS - 1 })).toBe(true);
+  });
+
+  it("rechecks monthly while the next election is still far off, since more contests qualify as it nears", () => {
+    const far = { ...base, upcomingCount: 1, nextUpcoming: "2028-03-07" };
+    expect(shouldLookAhead({ ...far, lastSearchedAt: now - 1000 })).toBe(false);
+    expect(shouldLookAhead({ ...far, lastSearchedAt: now - FAR_RECHECK_MS - 1 })).toBe(true);
   });
 });

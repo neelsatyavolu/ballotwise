@@ -21,6 +21,12 @@
   --accent-tint: #dfe9e2;
   --mark: #dfe9e2;
   --danger: #a4271f;
+  --danger-ink: #ffffff;
+  /* Edge on black bands: invisible on paper, a hairline on the dark ground where black meets near-black. */
+  --band-edge: transparent;
+  /* The open tab: a black band on paper, a light one on the dark ground where black would barely show. */
+  --select: var(--band);
+  --select-ink: var(--band-ink);
   --radius: 2px;
   --read: 680px;
   --wide: 1200px;
@@ -29,13 +35,40 @@
   color-scheme: light;
 }
 
+/* Dark: the same print system inverted for night reading. Follows the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131513;
+    --sheet: #1b1e1b;
+    --ink: #eceeea;
+    --muted: #a6aba4;
+    --rule: #353a34;
+    --rule-strong: #eceeea;
+    --field-line: #737a71;
+    --band: #000000;
+    --band-ink: #ffffff;
+    --band-muted: #a6aba4;
+    --band-edge: #353a34;
+    --accent: #7fcb9c;
+    --accent-hover: #9ad8b1;
+    --accent-ink: #0b1f12;
+    --accent-tint: #1d3125;
+    --mark: #24392c;
+    --danger: #ff8f85;
+    --danger-ink: #2a0805;
+    --select: var(--ink);
+    --select-ink: var(--paper);
+    color-scheme: dark;
+  }
+}
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; }
 
 /* Header: the black title band, on every page including the tracker. */
-.site-header { background: var(--band); color: var(--band-ink); position: relative; font-family: var(--sans); }
+.site-header { background: var(--band); color: var(--band-ink); position: relative; font-family: var(--sans); border-bottom: 1px solid var(--band-edge); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 /* A page can put its own section tabs here (the midterms tracker does); hidden unless that page shows it. */
 .header-slot { display: none; }
@@ -124,7 +157,7 @@ main { flex: 1 0 auto; }
   .btn.secondary:hover { background: var(--ink); color: var(--sheet); }
   .btn.quiet { background: none; border: 0; color: var(--accent); padding: 0; min-height: 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .btn.quiet:hover { text-decoration-thickness: 2px; background: none; }
-  .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
 
   .field { display: grid; gap: 6px; }
   .field label { font-weight: 600; font-size: 15px; }
@@ -167,7 +200,7 @@ main { flex: 1 0 auto; }
   .examples > span { flex-basis: 100%; font-weight: 600; color: var(--ink); }
 
   .specimen { margin: 0; background: var(--sheet); border: 1px solid var(--ink); display: grid; gap: 12px; padding: 0 20px 20px; }
-  .specimen-cap { margin: 0 -20px 6px; padding: 10px 20px; background: var(--band); color: var(--band-ink); font-size: 14px; font-weight: 600; }
+  .specimen-cap { margin: 0 -20px 6px; padding: 10px 20px; border-bottom: 1px solid var(--band-edge); background: var(--band); color: var(--band-ink); font-size: 14px; font-weight: 600; }
   .specimen h3 { font-size: 22px; }
   .specimen-sides { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
   .specimen-sides span:last-child { text-align: right; }
@@ -219,9 +252,9 @@ main { flex: 1 0 auto; }
   .tab { background: none; border: 0; padding: 12px 18px; min-height: 46px; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
   .tab + .tab { border-left: 1px solid var(--rule); }
   .tab:hover { background: var(--paper); }
-  .tab[aria-selected="true"] { background: var(--band); color: var(--band-ink); }
+  .tab[aria-selected="true"] { background: var(--select); color: var(--select-ink); }
   .tab-count { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
-  .tab[aria-selected="true"] .tab-count { color: var(--band-muted); }
+  .tab[aria-selected="true"] .tab-count { color: inherit; opacity: 0.75; }
 
   .progress { display: grid; gap: 16px; }
   .progress-row { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; }
@@ -371,13 +404,16 @@ main { flex: 1 0 auto; }
   .election { margin-top: 32px; }
   .election-head {
     display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 32px;
-    padding: 16px 24px; background: var(--band); color: var(--band-ink);
+    padding: 16px 24px; background: var(--band); color: var(--band-ink); box-shadow: inset 0 0 0 1px var(--band-edge);
   }
   .election-head h2 { font-size: 28px; font-weight: 700; font-stretch: 78%; letter-spacing: -0.01em; }
   .election-date { color: var(--band-muted); font-size: 15px; }
   .countdown { font-size: 44px; font-weight: 800; font-stretch: 75%; line-height: 1; white-space: nowrap; }
   .countdown small { font-size: 14px; font-weight: 500; font-stretch: 100%; color: var(--band-muted); margin-left: 6px; }
-  .election .tabs { margin: 0 0 0; border-top: 0; width: 100%; }
+  .election .tabs { margin: 16px 0 0; width: 100%; }
+  .election .race-grid { margin-top: 16px; border-top: 1px solid var(--rule); }
+  .election .tabs + .race-grid { margin-top: 12px; }
+  .election-note { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 72ch; }
   .offer { max-width: min(480px, calc(100vw - 32px)); margin: auto; padding: 0 24px 24px; background: var(--sheet); color: var(--ink); border: 1px solid var(--ink); }
   .offer::backdrop { background: rgb(21 21 21 / 0.55); }
   .offer h2 { margin: 0 -24px 16px; padding: 14px 24px; background: var(--band); color: var(--band-ink); font-size: 22px; }
@@ -556,6 +592,6 @@ main { flex: 1 0 auto; }
     .panel { padding: 20px; }
     .contents ol { columns: 1; }
     .tabs { margin-left: -16px; margin-right: -16px; max-width: none; width: calc(100% + 32px); border-left: 0; border-right: 0; }
-    .election .tabs { margin: 0; width: 100%; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+    .election .tabs { margin: 16px 0 0; width: 100%; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); }
   }
 }

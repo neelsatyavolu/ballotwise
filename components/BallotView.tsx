@@ -416,6 +416,12 @@ export function BallotView() {
                     </span>
                   )}
                 </div>
+                {days !== null && days > 60 && (
+                  <p className="election-note">
+                    Only what&apos;s on this ballot so far. Candidates file and more measures qualify closer to the election; we look
+                    again each month.
+                  </p>
+                )}
                 {i === 0 && tabStrip}
                 {shown.length > 0 ? (
                   <ul className="race-grid">{shown.map(card)}</ul>
