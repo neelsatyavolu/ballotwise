@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth/session";
 import { lookUpDistricts } from "@/lib/ballot/census";
-import { getBallot, saveBallot } from "@/lib/ballot/store";
+import { electionToday, shouldLookAhead, splitElections } from "@/lib/ballot/schedule";
+import { getBallot, saveBallot, setBallotStatus } from "@/lib/ballot/store";
 import { db, enqueue, enqueueAlignment } from "@/lib/env";
 import { activeGrokSession } from "@/lib/grok/session";
 import { claimableGuideIds, claimEstimates, listGuides } from "@/lib/guides";
@@ -15,7 +16,16 @@ export async function GET() {
   // Races researched before the interview used to keep a dead claim and spin forever.
   // Opening the ballot queues those, and any alignment that has gone stale, again.
   await scheduleAlignment(database, user.id, await claimableGuideIds(database, user.id), enqueueAlignment);
-  const [ballot, guides] = await Promise.all([getBallot(database, user.id), listGuides(database, user.id, "ballot")]);
+  const [found, guides] = await Promise.all([getBallot(database, user.id), listGuides(database, user.id, "ballot")]);
+  // Once every election on the ballot has passed, look for the next ones this address votes in.
+  const now = Date.now();
+  const { upcoming, past } = splitElections(guides, electionToday(now));
+  const lookAhead = found && shouldLookAhead({ status: found.status, upcomingCount: upcoming.length, latestPast: past[0]?.electionDate ?? null, lastSearchedAt: found.updatedAt, now });
+  if (lookAhead) {
+    await setBallotStatus(database, user.id, "finding", null, now);
+    await enqueue([{ type: "ballot", userId: user.id }]);
+  }
+  const ballot = lookAhead ? await getBallot(database, user.id) : found;
   // Guides researched before stance estimates existed get them filled in the background.
   await enqueue((await claimEstimates(database, user.id, Date.now())).map((guideId) => ({ type: "estimate" as const, guideId })));
   // Likewise, interview mappings that left issues blank are redone with inferred answers.

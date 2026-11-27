@@ -155,7 +155,7 @@ export function ballotPrompt(matchedAddress: string, districts: Districts, known
 Districts from the US Census geocoder:
 ${lines.join("\n")}
 ${reuse}
-Search official sources (the county elections office and its sample ballot, the secretary of state's candidate and measure lists, Ballotpedia's sample ballot for this area) and list ${judgesOnly ? "only the judges this address votes on in elections from today through the next 12 months: every contest for a judge or justice and every judicial retention vote. Leave out every other contest and measure" : "everything this address votes on in elections from today through the next 12 months: every contest between candidates and every ballot measure"}.
+Search official sources (the county elections office and its sample ballot, the secretary of state's candidate and measure lists, Ballotpedia's sample ballot for this area) and list ${judgesOnly ? "only the judges this address votes on in elections from today through the next 12 months: every contest for a judge or justice and every judicial retention vote. Leave out every other contest and measure" : "everything this address votes on in elections from today through the next 12 months: every contest between candidates and every ballot measure"}. If no election in that window has known candidates or qualified measures yet, list instead the next election after it that does, however far away.
 - Include federal, statewide, state legislative, county, city, school board, judicial and special-district contests, but only the districts this address is in. For districts not listed above (city council ward, county supervisor district, judicial or special districts), find which one covers this address from an official source; if you can't confirm it, leave that contest out.
 - Include every judge on this ballot: state supreme court and appellate court seats, trial court seats (superior, circuit, district, county, probate, municipal court, justice of the peace), and every judicial retention vote ("Shall Justice ... be retained?"), uncontested ones included. Appellate court districts are made of whole counties, so the county above tells you which appellate district's justices are on this ballot. Each judge is its own contest with "level":"judicial" and "kind":"office".
 - Include ballot measures: statewide propositions, and county, city, school and special-district measures for districts this address is in. Mark these "kind":"measure"; contests between candidates are "kind":"office".
@@ -165,5 +165,5 @@ Search official sources (the county elections office and its sample ballot, the 
 
 Return:
 {"elections":[{"name":"Election name","date":"YYYY-MM-DD","contests":[{"label":"...","query":"...","level":"federal|state|county|city|school|judicial|special-district","kind":"office|measure"}]}]}
-Return {"elections":[]} if no election with known candidates or measures is scheduled for this address in that window.`;
+Return {"elections":[]} only if no upcoming election for this address has known candidates or qualified measures yet.`;
 }

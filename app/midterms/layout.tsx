@@ -4,6 +4,7 @@ import { DeskProvider } from "@/components/midterms/desk";
 import { currentUser } from "@/lib/auth/session";
 import { hasDdhqSession } from "@/lib/ddhq/vault";
 import { db } from "@/lib/env";
+import "./terminal.css";
 
 /** Every tracker screen shows its times in the viewer's own zone, and pops up a note when a race is called. */
 export default async function MidtermsLayout({ children }: { children: React.ReactNode }) {
@@ -11,8 +12,11 @@ export default async function MidtermsLayout({ children }: { children: React.Rea
   const owner = user && await hasDdhqSession(db(), user.id) ? user.id : null;
   return (
     <DeskProvider owner={owner}>
-      <ZoneRoot>{children}</ZoneRoot>
-      <CallPopups />
+      {/* Marks the tracker's pages for terminal.css; display: contents keeps it out of layout. */}
+      <div className="mt-zone" style={{ display: "contents" }}>
+        <ZoneRoot>{children}</ZoneRoot>
+        <CallPopups />
+      </div>
     </DeskProvider>
   );
 }

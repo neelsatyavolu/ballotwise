@@ -43,7 +43,7 @@ export function Claim({ claim }: { claim: Sourced }) {
   );
 }
 
-/** A read-only row of five ovals with one filled. Null fills none. Estimated stances are drawn dashed and lighter. `mine` rings the voter's own answer in red. */
+/** A read-only row of five ovals with one filled. Null fills none. Estimated stances are drawn dashed and lighter. `mine` rings the voter's own answer in green. */
 export function StanceOvals({ stance, label, voter = false, estimated = false, mine = null }: { stance: number | null; label: string; voter?: boolean; estimated?: boolean; mine?: number | null }) {
   return (
     <span className={`scale${estimated ? " estimated" : ""}`} role="img" aria-label={estimated ? `Estimated. ${label}` : label}>

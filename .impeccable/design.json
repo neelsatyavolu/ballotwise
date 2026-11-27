@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00Z",
+  "title": "Design System: Ballotwise",
+  "extensions": {
+    "colorMeta": {
+      "map-green": { "role": "primary", "displayName": "Map Green", "canonical": "#23573a", "tonalRamp": ["#0d2116", "#143322", "#1a4430", "#23573a", "#3b7655", "#6c9a7f", "#a7c5b2", "#dfe9e2"] },
+      "paper": { "role": "neutral", "displayName": "Uncoated Paper", "canonical": "#edeeec", "tonalRamp": ["#1f201e", "#3a3c38", "#5a5d57", "#7d827a", "#a3a7a0", "#c6c9c3", "#edeeec", "#ffffff"] },
+      "ink": { "role": "neutral", "displayName": "Band Ink", "canonical": "#151515", "tonalRamp": ["#0a0a0a", "#151515", "#2a2a2a", "#454545", "#666666", "#8c8c8c", "#b8b8b8", "#e6e6e6"] },
+      "danger": { "role": "neutral", "displayName": "Error Red", "canonical": "#a4271f", "tonalRamp": ["#3a0d0a", "#5e1712", "#821f18", "#a4271f", "#c3524a", "#d9857f", "#ebb8b4", "#f8e6e4"] }
+    },
+    "typographyMeta": {
+      "hero": { "displayName": "Hero", "purpose": "Home page headline only." },
+      "display": { "displayName": "Display", "purpose": "Page h1." },
+      "numeral": { "displayName": "Condensed Numeral", "purpose": "Tallies, days left, match scores, progress percent." },
+      "headline": { "displayName": "Headline", "purpose": "h2, panel and dialog heads." },
+      "title": { "displayName": "Title", "purpose": "h3, contest panel titles." },
+      "body": { "displayName": "Body", "purpose": "Reading text, 680px column, tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "Sentence-case table headers and card labels, muted." }
+    },
+    "shadows": [
+      { "name": "overlay", "value": "0 10px 24px rgb(21 21 21 / 0.14)", "purpose": "Floating combobox list only." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Mark fill, progress width, message settle." },
+      { "name": "mark-fill", "value": "clip-path wipe, 0.32s ease-out", "purpose": "Filling a square; the only decorative motion." },
+      { "name": "state", "value": "0.15s", "purpose": "Background and border changes on hover." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "860px" },
+      { "name": "phone", "value": "620px" },
+      { "name": "header-tight", "value": "520px" },
+      { "name": "header-min", "value": "420px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Green action button; actions only.",
+      "html": "<button class=\"ds-btn\">Find my ballot</button>",
+      "css": ".ds-btn { min-height: 44px; padding: 0 20px; border-radius: 2px; border: 1px solid #23573a; background: #23573a; color: #fff; font: 600 15px/1 var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); cursor: pointer; transition: background-color .15s, border-color .15s; } .ds-btn:hover { background: #1a4430; border-color: #1a4430; } .ds-btn:focus-visible { outline: 2px solid #23573a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink-bordered button that inverts on hover.",
+      "html": "<button class=\"ds-btn-2\">Reconnect</button>",
+      "css": ".ds-btn-2 { min-height: 44px; padding: 0 20px; border-radius: 2px; border: 1px solid #151515; background: #fff; color: #151515; font: 600 15px/1 var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); cursor: pointer; transition: background-color .15s; } .ds-btn-2:hover { background: #151515; color: #fff; } .ds-btn-2:focus-visible { outline: 2px solid #23573a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, field-line border, green focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Your home address\">",
+      "css": ".ds-input { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 2px; border: 1px solid #7d827a; background: #fff; color: #151515; font: 16px var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-input::placeholder { color: #50544e; } .ds-input:hover { border-color: #151515; } .ds-input:focus { outline: 2px solid #23573a; outline-offset: -1px; border-color: #23573a; }"
+    },
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "description": "Black title band with brand and underlined links.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-brand\"><span class=\"ds-mark\"></span>Ballotwise</a><nav><a aria-current=\"page\">My ballot</a><a>How it works</a></nav></header>",
+      "css": ".ds-head { display: flex; justify-content: space-between; align-items: center; height: 60px; padding: 0 24px; background: #151515; color: #fff; font-family: var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-brand { display: inline-flex; gap: 10px; align-items: center; font-size: 21px; font-weight: 800; font-stretch: 88%; } .ds-mark { width: 20px; height: 20px; background: #fff; position: relative; } .ds-mark::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 4px; background: #151515; } .ds-head nav { display: flex; gap: 24px; font-size: 15px; font-weight: 500; } .ds-head nav a { padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer; } .ds-head nav a:hover { border-bottom-color: #b8bcb5; } .ds-head nav a[aria-current] { border-bottom-color: #fff; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Ruled strip; the selected tab is a black band.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Compare</button><button class=\"ds-tab\">Candidates</button><button class=\"ds-tab\">Your match</button></div>",
+      "css": ".ds-tabs { display: inline-flex; border: 1px solid #151515; background: #fff; } .ds-tab { background: none; border: 0; padding: 12px 18px; min-height: 46px; font: 600 15px var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); color: #151515; cursor: pointer; } .ds-tab + .ds-tab { border-left: 1px solid #c6c9c3; } .ds-tab:hover { background: #edeeec; } .ds-tab[aria-selected=true] { background: #151515; color: #fff; } .ds-tab:focus-visible { outline: 2px solid #23573a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "description": "Toggle chip; pressed is solid ink.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">Housing</button> <button class=\"ds-chip\">Taxes</button>",
+      "css": ".ds-chip { border: 1px solid #7d827a; background: #fff; border-radius: 2px; padding: 6px 12px; min-height: 36px; font: 14px var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); color: #151515; cursor: pointer; } .ds-chip:hover { border-color: #151515; } .ds-chip[aria-pressed=true] { background: #151515; color: #fff; border-color: #151515; }"
+    },
+    {
+      "name": "Election Band",
+      "kind": "custom",
+      "refersTo": "title-band",
+      "description": "Heads each election with a condensed days-left numeral.",
+      "html": "<div class=\"ds-eband\"><h2>Special Election</h2><span class=\"ds-date\">Tuesday, March 2, 2027</span><span class=\"ds-count\">95<small>days left</small></span></div>",
+      "css": ".ds-eband { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 32px; padding: 16px 24px; background: #151515; color: #fff; font-family: var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); } .ds-eband h2 { margin: 0; font-size: 28px; font-weight: 700; font-stretch: 78%; } .ds-date { color: #b8bcb5; font-size: 15px; } .ds-count { font-size: 44px; font-weight: 800; font-stretch: 75%; line-height: 1; } .ds-count small { font-size: 14px; font-weight: 500; font-stretch: 100%; color: #b8bcb5; margin-left: 6px; }"
+    },
+    {
+      "name": "Stance Marks",
+      "kind": "custom",
+      "description": "Five squares: candidate in ink, voter in green, estimated dashed.",
+      "html": "<div class=\"ds-scale\"><span class=\"ds-sq\"></span><span class=\"ds-sq\"></span><span class=\"ds-sq\"></span><span class=\"ds-sq on\"></span><span class=\"ds-sq\"></span></div><div class=\"ds-scale\" style=\"margin-top:8px\"><span class=\"ds-sq v\"></span><span class=\"ds-sq v\"></span><span class=\"ds-sq v\"></span><span class=\"ds-sq v\"></span><span class=\"ds-sq v on\"></span></div>",
+      "css": ".ds-scale { display: flex; gap: 5px; } .ds-sq { width: 18px; height: 18px; border: 1.5px solid #151515; background: #fff; position: relative; overflow: hidden; } .ds-sq.on::after { content: ''; position: absolute; inset: 0; background: #151515; } .ds-sq.v { border-color: #23573a; } .ds-sq.v.on::after { background: #23573a; } .ds-sq:hover:not(.on) { background: #dfe9e2; }"
+    },
+    {
+      "name": "Source Tag",
+      "kind": "custom",
+      "description": "Small bordered source link after every claim.",
+      "html": "<p class=\"ds-claim\">Says he would cap new fees. <a class=\"ds-src\">latimes</a> <a class=\"ds-src\">2</a></p>",
+      "css": ".ds-claim { font: 16px/1.55 var(--font-archivo, 'Helvetica Neue', Arial, sans-serif); color: #151515; } .ds-src { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 4px; min-width: 18px; text-align: center; border: 1px solid #7d827a; color: #151515; text-decoration: none; cursor: pointer; } .ds-src:hover { background: #151515; color: #fff; border-color: #151515; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Park Service Brochure",
+    "overview": "The voter guide is civic information set like the best public print (the NPS Unigrid system): neutral uncoated paper, white panels, black ink, and a heavy black title band that heads every page and every election. One map green carries actions and the voter's own marks. Everything is square, ruled in 1px lines on a modular grid, and set in one grotesque at normal and condensed widths. It reads as an authority's handout, not an app: dense, plain, and fair to every candidate.\n\nState is drawn as line form, never as color or glow: a dashed rule means working, a filled square means voted, a dashed square means estimated.",
+    "keyCharacteristics": [
+      "Black title bands (site header, election heads, tab selection, dialog heads)",
+      "Paper ground, white panels, 1px rules instead of cards and shadows",
+      "Archivo only; condensed heavy numerals for counts and countdowns",
+      "One green, reserved for actions and the voter"
+    ],
+    "rules": [
+      { "name": "The No Party Color Rule", "body": "No hue ever maps to a candidate or party in the voter guide. Party is text only, in muted grey.", "section": "colors" },
+      { "name": "The Ink and Green Rule", "body": "Ink marks what candidates said; green marks only actions and the voter's own marks. If a green element is not clickable and not the voter's, it is wrong.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "No uppercase tracked labels or eyebrows. Labels are small, bold or muted, in sentence case.", "section": "typography" },
+      { "name": "The Rules Not Shadows Rule", "body": "A container is a 1px border or a ruled line, never a shadow or a rounded card.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the identical template for every candidate, and shuffle candidate order on each load with a visible note saying so.",
+      "Do show sources inline after every claim; say plainly when a position is unsourced.",
+      "Do head each page section or election with the black title band, and the next election first with days left.",
+      "Do honour `prefers-reduced-motion` (all animation off)."
+    ],
+    "donts": [
+      "Don't use party colors, or any hue, to mark a candidate or party; party is text only.",
+      "Don't show candidate photos.",
+      "Don't use green for candidates' stances or for decoration.",
+      "Don't use shadows, rounded cards, gradients or uppercase tracked labels."
+    ]
+  }
+}

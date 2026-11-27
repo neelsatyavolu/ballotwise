@@ -41,11 +41,11 @@ export function Header() {
         {/* Pages can put their own section tabs here (the midterms tracker does, on wide screens). */}
         <div id="header-slot" className="header-slot" />
         <nav className="nav" aria-label="Main">
-          <Link href="/midterms" className="section-link">Midterms</Link>
-          <Link href="/method" className="wide-only section-link" prefetch={false}>How it works</Link>
+          <Link href="/midterms" className="section-link" aria-current={path.startsWith("/midterms") ? "page" : undefined}>Midterms</Link>
+          <Link href="/method" className="wide-only section-link" prefetch={false} aria-current={path === "/method" ? "page" : undefined}>How it works</Link>
           {loading ? null : user ? (
             <>
-            <Link href="/ballot">My ballot</Link>
+            <Link href="/ballot" aria-current={path === "/ballot" ? "page" : undefined}>My ballot</Link>
             <button type="button" className="btn quiet" onClick={signOut}>
               Sign out
             </button>

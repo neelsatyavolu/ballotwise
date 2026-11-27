@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { api, ApiError } from "@/lib/client";
+import { electionToday, splitElections } from "@/lib/ballot/schedule";
 import type { Ballot } from "@/lib/ballot/store";
 import { CATEGORIES, categoryOf, type Category } from "@/lib/categories";
 import type { GuideSummary } from "@/lib/guides";
@@ -28,12 +29,10 @@ function formatDate(date: string | null): string {
   return new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 }
 
-function daysUntil(date: string | null): string | null {
+/** Whole days until an election, 0 on the day itself; null when undated. Past elections never reach the main list. */
+function daysLeft(date: string | null): number | null {
   if (!date) return null;
-  const days = Math.round((new Date(`${date}T12:00:00`).getTime() - Date.now()) / 86_400_000);
-  if (days < 0) return "Past";
-  if (days === 0) return "Today";
-  return days === 1 ? "Tomorrow" : `In ${days} days`;
+  return Math.max(0, Math.round((new Date(`${date}T12:00:00`).getTime() - Date.now()) / 86_400_000));
 }
 
 function AddressForm({ initial, onSaved, onCancel }: { initial: string; onSaved: (s: State) => void; onCancel?: () => void }) {
@@ -158,6 +157,8 @@ function RaceCard({ guide: g, values, waitedMs, onVoted, onRetry, onMatchRetry }
           <p className="card-note error">{g.error ?? STATUS_TEXT.failed}</p>
           <button type="button" className="btn quiet" onClick={onRetry}>Try again</button>
         </div>
+      ) : g.status === "queued" ? (
+        <p className="card-note">{STATUS_TEXT.queued}</p>
       ) : (
         <div className="card-working">
           <span className="card-status">
@@ -169,33 +170,21 @@ function RaceCard({ guide: g, values, waitedMs, onVoted, onRetry, onMatchRetry }
                 : STATUS_TEXT[g.status]}
           </span>
           {working && g.activity && <span className="contest-activity">{g.activity}</span>}
-          <span className="mini-bar" aria-hidden><span style={{ width: `${Math.round(contestProgress(g) * 100)}%` }} /></span>
+          {contestProgress(g) > 0 && <span className="mini-bar" aria-hidden><span style={{ width: `${Math.round(contestProgress(g) * 100)}%` }} /></span>}
         </div>
       )}
     </li>
   );
 }
 
-function ValuesPrompt({ values, researching }: { values: string; researching: boolean }) {
-  if (values === "done") {
-    return (
-      <p className="small muted values-done">
-        Your matches come from your interview. <Link href="/interview">See or redo it</Link>
-      </p>
-    );
-  }
+/** One line under the address: where matches come from, or how to get them. */
+function ValuesLine({ values }: { values: string }) {
+  if (values === "done") return <p className="addr">Your matches come from your interview. <Link href="/interview">See or redo it</Link></p>;
   return (
-    <section className="values-prompt">
-      <span className="values-star" aria-hidden>★</span>
-      <div>
-        <h2>{values === "in-progress" ? "Finish your interview" : researching ? "While you wait: take a 10-minute interview" : "See your best match in every race"}</h2>
-        <p>
-          Answer some easy questions about what matters to you. We&apos;ll use them to show which candidate agrees with you most in
-          every race on your ballot.
-        </p>
-      </div>
-      <Link href="/interview" className="btn">{values === "in-progress" ? "Continue" : "Start the interview"}</Link>
-    </section>
+    <p className="addr">
+      See your best match in every race:{" "}
+      <Link href="/interview">{values === "in-progress" ? "finish your interview" : "take the 10-minute interview"}</Link>
+    </p>
   );
 }
 
@@ -227,6 +216,8 @@ export function BallotView() {
   const [state, setState] = useState<State | null>(null);
   const [editing, setEditing] = useState(false);
   const [showVoted, setShowVoted] = useState(false);
+  const [showPast, setShowPast] = useState(false);
+  const [connecting, setConnecting] = useState(false);
   const [tab, setTab] = useState<Category | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [matchAttempt, setMatchAttempt] = useState<Record<string, number>>({});
@@ -312,41 +303,69 @@ export function BallotView() {
   if (loading || (!state && !error)) return <div className="wrap"><p className="muted">Loading your ballot…</p></div>;
   if (error || !state) return <div className="wrap"><p className="error">{error}</p></div>;
 
-  const { ballot, guides } = state;
+  const { ballot } = state;
+  // Past elections leave the ballot; it shows the next elections this address votes in.
+  const { upcoming: guides, past } = splitElections(state.guides, electionToday());
+  const pastByElection = groupByDate(past);
   const category = (g: GuideSummary) => categoryOf(g.kind, g.level);
   const tabs = CATEGORIES.filter((c) => guides.some((g) => category(g) === c.id));
   const activeTab = tabs.find((c) => c.id === tab)?.id ?? tabs[0]?.id;
-  const shown = guides.filter((g) => category(g) === activeTab);
   const open = guides.filter((g) => !g.voted);
   const voted = guides.filter((g) => g.voted);
-  const shownVoted = shown.filter((g) => g.voted);
-  const byElection = new Map<string, GuideSummary[]>();
-  for (const g of shown.filter((g) => !g.voted)) {
-    // Grouped by date alone: the same election can come back under slightly different names.
-    const key = g.electionDate ?? "";
-    byElection.set(key, [...(byElection.get(key) ?? []), g]);
-  }
+  const shownVoted = guides.filter((g) => g.voted && category(g) === activeTab);
+  const elections = [...groupByDate(guides).entries()].map(([key, items]) => ({ key, items }));
+  const card = (g: GuideSummary) => (
+    <RaceCard key={g.id} guide={g} values={values} waitedMs={waitedMs(g.id)} onVoted={(v) => setVoted(g.id, v)} onRetry={() => retry(g.id)} onMatchRetry={() => retryMatch(g.id)} />
+  );
+  const tabStrip = tabs.length > 1 && (
+    <div className="tabs" role="tablist" aria-label="Ballot sections">
+      {tabs.map((c) => {
+        const left = guides.filter((g) => category(g) === c.id && !g.voted).length;
+        return (
+          <button key={c.id} type="button" role="tab" className="tab" aria-selected={activeTab === c.id} onClick={() => setTab(c.id)}>
+            {c.label}
+            {left > 0 && <span className="tab-count">{left}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div className="wrap">
       <header className="ballot-head">
         <h1>My ballot</h1>
         {ballot && !editing && (
-          <p className="muted">
+          <p className="addr">
             For {ballot.address}.{" "}
             <button type="button" className="btn quiet" onClick={() => setEditing(true)}>Change address</button>
           </p>
         )}
+        {ballot && !editing && <ValuesLine values={values} />}
+        {ballot && !editing && guides.length > 0 && (
+          <div className="tally">
+            <div><b>{open.length}</b><span>left to vote on</span></div>
+            <div><b>{voted.length}</b><span>marked voted</span></div>
+          </div>
+        )}
       </header>
 
-      {grok !== "connected" && <div style={{ margin: "24px 0" }}><GrokConnect /></div>}
+      {grok !== "connected" && (
+        <div className="alert-line">
+          <p>Reconnect your AI account so Ballotwise can keep looking up your races.</p>
+          {ballot && !connecting ? (
+            <button type="button" className="btn secondary" onClick={() => setConnecting(true)}>Reconnect</button>
+          ) : null}
+        </div>
+      )}
+      {grok !== "connected" && (!ballot || connecting) && <div style={{ margin: "0 0 24px" }}><GrokConnect /></div>}
 
       {(!ballot || editing) && grok === "connected" && (
-        <div className="read" style={{ marginTop: 24 }}>
+        <div className="read" style={{ marginTop: 8 }}>
           {!ballot && (
             <p style={{ marginBottom: 16 }}>
-              Add your address and we&apos;ll find every race on your ballot for the next year and look up each one. You can close
-              this page while we work.
+              Add your address and we&apos;ll find every race on your ballot in your next elections and look up each one. You can
+              close this page while we work.
             </p>
           )}
           <AddressForm initial={ballot?.address ?? ""} onSaved={(s) => { setState(s); setEditing(false); }} onCancel={ballot ? () => setEditing(false) : undefined} />
@@ -356,67 +375,110 @@ export function BallotView() {
       {ballot && !editing && (
         <>
           {ballot.status === "ready" && !ballot.judgesChecked && grok === "connected" && <JudgesOffer onFind={findJudges} onDismiss={skipJudges} />}
-          <BallotProgress ballot={ballot} guides={guides} />
-          <ValuesPrompt values={values} researching={ballot.status === "finding" || guides.some((g) => g.status !== "ready" && g.status !== "failed")} />
           <div className="ballot-status">
             {ballot.status === "failed" ? (
               <p className="error">{ballot.error ?? "We couldn't find your races."} <button type="button" className="btn quiet" onClick={refresh}>Try again</button></p>
-            ) : ballot.status === "ready" ? (
+            ) : ballot.status === "ready" && guides.length > 0 ? (
               <p className="small muted">
-                {guides.length === 0 ? "We didn't find any races or measures in the next 12 months." : `${open.length} left to vote on, ${voted.length} done.`}{" "}
-                <button type="button" className="btn quiet" onClick={refresh}>Check for new races</button>
+                Candidates still filing? <button type="button" className="btn quiet" onClick={refresh}>Check for new races</button>
               </p>
             ) : null}
           </div>
 
-          {tabs.length > 1 && (
-            <div className="tabs" role="tablist" aria-label="Ballot sections">
-              {tabs.map((c) => {
-                const left = guides.filter((g) => category(g) === c.id && !g.voted).length;
-                return (
-                  <button key={c.id} type="button" role="tab" className="tab" aria-selected={activeTab === c.id} onClick={() => setTab(c.id)}>
-                    {c.label}
-                    {left > 0 && <span className="tab-count">{left}</span>}
-                  </button>
-                );
-              })}
-            </div>
+          {guides.length === 0 && ballot.status === "finding" && past.length > 0 && (
+            <p className="small muted ballot-status">Every election on your ballot has passed. We&apos;re looking for the next ones you vote in.</p>
+          )}
+          {guides.length === 0 && ballot.status === "ready" && (
+            <section className="ballot-empty">
+              <h2>Nothing to vote on yet</h2>
+              <p className="muted">
+                {past.length > 0
+                  ? "Every election on your ballot has passed, and none after it has candidates or measures yet. We'll look again each week when you visit."
+                  : "We didn't find upcoming races or measures for your address yet. We'll look again each week when you visit."}
+              </p>
+              <p><button type="button" className="btn secondary" onClick={refresh}>Look now</button></p>
+            </section>
           )}
 
-          {[...byElection.entries()].map(([key, items]) => {
+          {elections.map(({ key, items }, i) => {
             const { electionDate, electionName } = items[0];
+            const days = daysLeft(electionDate);
+            const shown = items.filter((g) => !g.voted && category(g) === activeTab);
             return (
-              <section className="election" key={key}>
+              <section className="election" key={key} aria-labelledby={`election-${key}`}>
                 <div className="election-head">
-                  <h2>{electionName ?? "Election"}</h2>
-                  <span className="muted">{formatDate(electionDate)}</span>
-                  {daysUntil(electionDate) && <span className="countdown">{daysUntil(electionDate)}</span>}
+                  <h2 id={`election-${key}`}>{electionName ?? "Election"}</h2>
+                  <span className="election-date">{formatDate(electionDate)}</span>
+                  {days !== null && (
+                    <span className="countdown">
+                      {days === 0 ? "Today" : days}
+                      {days > 0 && <small>{days === 1 ? "day left" : "days left"}</small>}
+                    </span>
+                  )}
                 </div>
-                <ul className="race-grid">
-                  {items.map((g) => (
-                    <RaceCard key={g.id} guide={g} values={values} waitedMs={waitedMs(g.id)} onVoted={(v) => setVoted(g.id, v)} onRetry={() => retry(g.id)} onMatchRetry={() => retryMatch(g.id)} />
-                  ))}
-                </ul>
+                {i === 0 && tabStrip}
+                {shown.length > 0 ? (
+                  <ul className="race-grid">{shown.map(card)}</ul>
+                ) : (
+                  <p className="card-note" style={{ padding: "16px 0" }}>Nothing left in this section for this election.</p>
+                )}
               </section>
             );
           })}
 
+          <BallotProgress ballot={ballot} guides={guides} />
+
           {shownVoted.length > 0 && (
             <section className="election voted-section">
-              <button type="button" className="btn quiet" aria-expanded={showVoted} onClick={() => setShowVoted(!showVoted)}>
-                {showVoted ? "Hide" : "Show"} {shownVoted.length} voted
+              <button type="button" className="fold-row" aria-expanded={showVoted} onClick={() => setShowVoted(!showVoted)}>
+                <b>Marked voted</b>
+                <span>{shownVoted.length} {shownVoted.length === 1 ? "contest" : "contests"} in this section</span>
+                <span className="fold-action">{showVoted ? "Hide" : "Show"}</span>
               </button>
-              {showVoted && (
-                <ul className="race-grid">
-                  {shownVoted.map((g) => (
-                    <RaceCard key={g.id} guide={g} values={values} waitedMs={waitedMs(g.id)} onVoted={(v) => setVoted(g.id, v)} onRetry={() => retry(g.id)} onMatchRetry={() => retryMatch(g.id)} />
-                  ))}
-                </ul>
-              )}
+              {showVoted && <ul className="race-grid fold-grid">{shownVoted.map(card)}</ul>}
+            </section>
+          )}
+          {past.length > 0 && (
+            <section className="election past-section">
+              <button type="button" className="fold-row" aria-expanded={showPast} onClick={() => setShowPast(!showPast)}>
+                <b>Past elections</b>
+                <span>
+                  {[...pastByElection.values()].map((items) => items[0].electionName ?? formatDate(items[0].electionDate)).join(", ")} ·{" "}
+                  {past.length} {past.length === 1 ? "contest" : "contests"}, {past.filter((g) => g.voted).length} marked voted
+                </span>
+                <span className="fold-action">{showPast ? "Hide" : "Show"}</span>
+              </button>
+              {showPast &&
+                [...pastByElection.entries()].map(([key, items]) => (
+                  <div key={key} className="past-election">
+                    <div className="election-head">
+                      <h2>{items[0].electionName ?? "Election"}</h2>
+                      <span className="election-date">{formatDate(items[0].electionDate)}</span>
+                    </div>
+                    <ul className="race-grid">
+                      {items.map((g) => (
+                        <li key={g.id} className={`race-card past${g.voted ? " done" : ""}`}>
+                          <Link href={`/guide/${g.id}`} className="card-title">{g.title}</Link>
+                          <p className="card-note">{g.voted ? "Voted" : "Not marked as voted"}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
             </section>
           )}
         </>
       )}
     </div>
   );
+}
+
+/** Grouped by date alone: the same election can come back under slightly different names. */
+function groupByDate(guides: GuideSummary[]): Map<string, GuideSummary[]> {
+  const groups = new Map<string, GuideSummary[]>();
+  for (const g of guides) {
+    const key = g.electionDate ?? "";
+    groups.set(key, [...(groups.get(key) ?? []), g]);
+  }
+  return groups;
 }

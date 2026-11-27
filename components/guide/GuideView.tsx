@@ -320,7 +320,7 @@ export function GuideView({ id, query }: { id: string; query: string | null }) {
         <ul className="guide-list">
           {phase.options.map((o) => (
             <li key={o.query}>
-              <button type="button" className="btn quiet" style={{ fontFamily: "var(--serif)", fontSize: 18 }} onClick={() => lookUp(o.query)}>{o.label}</button>
+              <button type="button" className="btn quiet" style={{ fontSize: 18 }} onClick={() => lookUp(o.query)}>{o.label}</button>
               <span className="small muted">{o.date ?? ""}</span>
             </li>
           ))}

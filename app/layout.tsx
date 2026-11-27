@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { Inter, Public_Sans } from "next/font/google";
+import { Archivo, Inter, Public_Sans } from "next/font/google";
 import { AccountProvider } from "@/components/AccountProvider";
 import { Header } from "@/components/Header";
 import { TermsGate } from "@/components/TermsGate";
 import "./globals.css";
 
-// Public Sans sets the site header only; Inter sets everything else, as on the midterms tracker.
-const sans = Public_Sans({ variable: "--font-sans", subsets: ["latin"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// Archivo, at normal and condensed widths, sets the voter guide and the shared header. Inter and Public Sans
+// belong to the midterms tracker's terminal styles, so they aren't preloaded on every page.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+const sans = Public_Sans({ variable: "--font-sans", subsets: ["latin"], preload: false });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   title: { default: "Ballotwise: a nonpartisan guide to any race", template: "%s · Ballotwise" },
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${inter.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${sans.variable} ${inter.variable}`}>
       <body>
         <AccountProvider>
           <Header />
