@@ -84,6 +84,12 @@ export function electionModeDefault(now: number): boolean {
   return now >= ELECTION_DAY_START;
 }
 
+/** By now every state has certified and the December runoffs are over, so results no longer change by the minute. */
+export const COUNT_SETTLED_AT = Date.parse("2026-12-20T05:00:00Z");
+
+/** Whether the count is over: results are then checked hourly, not every minute (custom-worker.ts, civic.ts). */
+export const countSettled = (now: number): boolean => now >= COUNT_SETTLED_AT;
+
 /** "02:05:09" until a time, with days in front when it's more than a day away: "3d 02:05:09". */
 export function countdown(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000));

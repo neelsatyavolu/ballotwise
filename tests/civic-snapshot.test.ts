@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Db } from "../lib/auth/accounts";
 import { CivicError, fetchCatalog, resetCivicMemo, RETIRED_RACE_IDS } from "../lib/midterms/civic";
+import { COUNT_SETTLED_AT } from "../lib/midterms/polls";
 import { balance } from "../lib/midterms/races";
 import { testDb } from "./sqlite-db";
 
-const NOW = 1_800_000_000_000; // 2027, after the polls opened
+const NOW = Date.parse("2026-11-20T08:00:00Z"); // after the polls closed, while the count is still going
 const MINUTE = 60_000;
 
 const race = (id: number, type: string, name: string, over: Record<string, unknown> = {}) => ({
@@ -508,5 +509,23 @@ describe("fetchCatalog serving a recent catalog while it refreshes", () => {
     resetCivicMemo();
     outage();
     expect(await fetchCatalog(NOW + MINUTE, [], db, () => {}, true)).toMatchObject({ fetchedAt: NOW, stale: false });
+  });
+});
+
+describe("fetchCatalog once the count is over", () => {
+  it("answers page views from the hourly copy without asking civicAPI, and lets the next hourly run refresh it", async () => {
+    const db = testDb();
+    const start = COUNT_SETTLED_AT;
+    serve(FULL);
+    await fetchCatalog(start, [], db);
+    resetCivicMemo();
+    let calls = 0;
+    vi.stubGlobal("fetch", async () => (calls++, new Response(JSON.stringify({ races: [] }))));
+    const work: Promise<unknown>[] = [];
+    expect(await fetchCatalog(start + 40 * MINUTE, [], db, (w) => work.push(w), true)).toMatchObject({ fetchedAt: start, stale: false });
+    await Promise.all(work);
+    expect(calls).toBe(0);
+    serve(FULL);
+    expect(await fetchCatalog(start + 60 * MINUTE, [], db)).toMatchObject({ fetchedAt: start + 60 * MINUTE });
   });
 });

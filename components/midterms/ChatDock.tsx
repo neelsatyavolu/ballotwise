@@ -1,5 +1,5 @@
 // Rendered inside MidtermsHome.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { useAccount } from "@/components/AccountProvider";
 import { GrokConnect } from "@/components/GrokConnect";

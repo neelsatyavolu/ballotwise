@@ -8,6 +8,7 @@ import { failJob, jobSchema, PermanentJobError, readableError, runJob, type Job,
 import { bareRaces, recordResults } from "./lib/midterms/catalog";
 import { refreshOdds } from "./lib/midterms/odds";
 import { pastTiles } from "./lib/midterms/pastTiles";
+import { countSettled } from "./lib/midterms/polls";
 import { apnsConfig, dispatchPushes } from "./lib/push/dispatch";
 
 type Env = CloudflareEnv & { GROK_TOKEN_KEY?: string; APNS_KEY?: string; APNS_KEY_ID?: string; APNS_TEAM_ID?: string; APNS_TOPIC?: string };
@@ -50,12 +51,15 @@ export default {
    * copy at once instead of waiting on civicAPI; record race calls and vote history from them, so they don't depend
    * on page views; and send the iOS app's push alerts for what changed. Every ODDS_EVERY_MIN minutes, also re-rate the
    * midterm races from current market prices and polls. Recording goes first so all of it shares one civicAPI fetch.
+   * Once the count is over, all of it runs on the hour only.
    */
   async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     const now = Date.now();
+    const minute = new Date(controller.scheduledTime).getUTCMinutes();
+    if (countSettled(now) && minute !== 0) return;
     const db = env.DB as unknown as Db;
     const apns = apnsConfig(env);
-    const oddsDue = new Date(controller.scheduledTime).getUTCMinutes() % ODDS_EVERY_MIN === 0;
+    const oddsDue = minute % ODDS_EVERY_MIN === 0;
     ctx.waitUntil(
       recordResults(db, now)
         .then((races) => (apns ? dispatchPushes(db, apns, races, now).catch((err) => console.error("push alerts failed:", err instanceof Error ? err.message : err)) : undefined))

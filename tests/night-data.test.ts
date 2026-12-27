@@ -4,8 +4,8 @@ import { CRON_REFRESH_BUDGET_MS, fetchCatalog, resetCivicMemo } from "../lib/mid
 import { liveJson, matches } from "../lib/midterms/etag";
 import { DEFAULT_FILTERS, explore } from "../lib/midterms/explore";
 import { leadingFlip } from "../lib/midterms/holders";
-import { ELECTION_POLL_MS, fetchLive, isLagging, LAG_MS, LiveError, MAX_BACKOFF_MS, POLL_MS, pollInterval, retryDelay } from "../lib/midterms/live";
-import { ELECTION_DAY_START, filedAt, stateCloses, stateFinal } from "../lib/midterms/polls";
+import { ELECTION_POLL_MS, fetchLive, isLagging, LAG_MS, LiveError, MAX_BACKOFF_MS, POLL_MS, pollInterval, retryDelay, SETTLED_POLL_MS } from "../lib/midterms/live";
+import { COUNT_SETTLED_AT, ELECTION_DAY_START, filedAt, stateCloses, stateFinal } from "../lib/midterms/polls";
 import { raceDetail, summarize, type RaceSummary } from "../lib/midterms/races";
 import { simulateOverview, simulatePayload } from "../lib/midterms/sim";
 import { leading, type Overview } from "../lib/midterms/view";
@@ -52,6 +52,7 @@ describe("polling", () => {
   it("speeds up from election day on, re-read at each poll", () => {
     expect(pollInterval(ELECTION_DAY_START - 1)).toBe(POLL_MS);
     expect(pollInterval(ELECTION_DAY_START)).toBe(ELECTION_POLL_MS);
+    expect(pollInterval(COUNT_SETTLED_AT)).toBe(SETTLED_POLL_MS);
   });
 
   it("backs off after failures, up to a cap", () => {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Contents } from "@/components/Contents";
 import { CONTACT_EMAIL, MIN_AGE, OPERATOR, TERMS_DATE } from "@/lib/legal";
 

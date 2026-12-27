@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent } from "react";
 import { MoreIcon, PencilIcon } from "../icons";
 import { fitted, GRID_SIZES, PANELS, place, type GridLayout, type Panel } from "@/lib/midterms/decisionView";

@@ -2,7 +2,7 @@
 
 // The Near you screen: every race on the ballot at the voter's saved address, live, with a map of their state framed
 // on their county. The address is the one the ballot page keeps, and can be added or changed here.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useAccount } from "@/components/AccountProvider";
 import { AddressInput } from "@/components/AddressInput";

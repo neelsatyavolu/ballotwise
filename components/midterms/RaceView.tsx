@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useMemo, useState } from "react";
 import { ApiError } from "@/lib/client";
 import { applyDesk, civicSeen, isDesk, overlayLive } from "@/lib/ddhq/apply";

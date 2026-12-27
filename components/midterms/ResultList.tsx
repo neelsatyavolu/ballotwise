@@ -1,5 +1,5 @@
 // Rendered inside the tracker's client components.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { memo, useContext, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EARLY_REPORTING, favoredSide, groupOf, isCompetitive, isEarly, isTossup, leaderOf, statusOf, tierOf, type Group, type Sort } from "@/lib/midterms/explore";

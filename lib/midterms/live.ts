@@ -1,10 +1,12 @@
 // Rules for the tracker's polling client, kept free of React so they can be tested on their own.
-import { electionModeDefault } from "./polls";
+import { countSettled, electionModeDefault } from "./polls";
 
 /** How often an open tracker page asks for new results. */
 export const POLL_MS = 30_000;
 /** From election day on, results move fast and the server's copy is refreshed every 30 seconds, so pages ask twice as often. */
 export const ELECTION_POLL_MS = 15_000;
+/** Once the count is over the server's copy is refreshed hourly, so an open page only checks now and then. */
+export const SETTLED_POLL_MS = 10 * 60_000;
 /** A poll still unanswered after this long is given up, so one hung request can't stop the page updating. */
 export const LIVE_TIMEOUT_MS = 20_000;
 /** After failed polls, the wait doubles each time up to this. */
@@ -13,13 +15,13 @@ export const MAX_BACKOFF_MS = 2 * 60_000;
 export const LAG_MS = 45_000;
 
 /** How long to wait between polls at `now` (the tracker's clock), so a page left open into Nov 3 speeds up on its own. */
-export const pollInterval = (now: number) => (electionModeDefault(now) ? ELECTION_POLL_MS : POLL_MS);
+export const pollInterval = (now: number) => (countSettled(now) ? SETTLED_POLL_MS : electionModeDefault(now) ? ELECTION_POLL_MS : POLL_MS);
 
 /** The wait before the next poll after `failures` failed ones in a row: the interval, doubling per failure, capped. */
 export const retryDelay = (interval: number, failures: number) => Math.min(interval * 2 ** failures, MAX_BACKOFF_MS);
 
-/** Whether results fetched at `fetchedAt` are LAG_MS or more behind `now`. False when there's no fetch time. */
-export const isLagging = (fetchedAt: number | null, now: number) => fetchedAt !== null && now - fetchedAt > LAG_MS;
+/** Whether results fetched at `fetchedAt` are LAG_MS or more behind `now`. False when there's no fetch time, or once the count is over. */
+export const isLagging = (fetchedAt: number | null, now: number) => fetchedAt !== null && !countSettled(now) && now - fetchedAt > LAG_MS;
 
 export const fetchedAtOf = (data: unknown): number | null => {
   const at = (data as { fetchedAt?: unknown } | null)?.fetchedAt;

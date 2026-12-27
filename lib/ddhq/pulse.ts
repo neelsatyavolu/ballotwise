@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { Db } from "../auth/accounts";
 import { getCachedShared, putCached } from "../cache";
 import { appEnv } from "../env";
+import { countSettled } from "../midterms/polls";
 import { raceKey } from "../midterms/seats";
 
 const VOTES = "https://votes.decisiondeskhq.com";
@@ -44,6 +45,9 @@ const MAX_HISTORY = 720;
 export const PULSE_FRESH_MS = 60_000;
 /** A read older than this is dropped rather than shown when DDHQ can't be reached. */
 const PULSE_STALE_MS = 20 * 60_000;
+/** Once the count is over, DDHQ is asked hourly and a read stands for longer. */
+const freshFor = (now: number) => (countSettled(now) ? 60 * 60_000 : PULSE_FRESH_MS);
+const staleFor = (now: number) => (countSettled(now) ? 6 * 60 * 60_000 : PULSE_STALE_MS);
 const CACHE_KEY = "ddhq:pulse";
 
 const HEADERS = {
@@ -306,7 +310,7 @@ export async function fetchPulse(signal: AbortSignal): Promise<Pulse | null> {
 /** The last Pulse read while it's under PULSE_STALE_MS old, without asking DDHQ: for pages that mustn't wait on it. */
 export async function cachedPulse(db: Db, now: number): Promise<Pulse | null> {
   const cached = await getCachedShared<Pulse>(db, CACHE_KEY, now).catch(() => null);
-  return cached?.at && now - cached.at < PULSE_STALE_MS ? cached : null;
+  return cached?.at && now - cached.at < staleFor(now) ? cached : null;
 }
 
 /**
@@ -315,7 +319,7 @@ export async function cachedPulse(db: Db, now: number): Promise<Pulse | null> {
  */
 export async function loadPulse(db: Db, now: number): Promise<Pulse> {
   const cached = await getCachedShared<Pulse>(db, CACHE_KEY, now).catch(() => null);
-  if (cached?.at && now - cached.at < PULSE_FRESH_MS) return { ...cached, history: cached.history ?? [] };
+  if (cached?.at && now - cached.at < freshFor(now)) return { ...cached, history: cached.history ?? [] };
   const read = await fetchPulse(AbortSignal.timeout(10_000)).catch((err) => {
     console.error("DDHQ Pulse failed:", err instanceof Error ? err.message : err);
     return null;
@@ -328,5 +332,5 @@ export async function loadPulse(db: Db, now: number): Promise<Pulse> {
     await putCached(db, CACHE_KEY, fresh, now).catch((err) => console.error("DDHQ Pulse cache write failed:", err));
     return fresh;
   }
-  return cached?.at && now - cached.at < PULSE_STALE_MS ? { ...cached, history: cached.history ?? [] } : NO_PULSE;
+  return cached?.at && now - cached.at < staleFor(now) ? { ...cached, history: cached.history ?? [] } : NO_PULSE;
 }

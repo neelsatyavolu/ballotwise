@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useMemo, useState } from "react";
 import { shareOf2024, type EarlyNation, type EarlyState, type EarlyStateDetail } from "@/lib/midterms/earlyVote";
 import { fmt, pct, STATE_NAMES } from "@/lib/midterms/view";

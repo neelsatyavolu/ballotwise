@@ -2,7 +2,7 @@
 // The companion screen's other view: every race on the voter's ballot (the Near you page's: governor, Senate, House,
 // legislature, city and school, measures) as compact cards filling the window, a screenful at a time.
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useMemo, useRef } from "react";
 import { useAccount } from "@/components/AccountProvider";
 import type { LocalAnswer } from "@/lib/midterms/local";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState } from "react";
 import type { RaceInsights as Insights } from "@/app/api/midterms/race/[id]/forecast/route";
 import type { Forecast } from "@/lib/midterms/forecast";

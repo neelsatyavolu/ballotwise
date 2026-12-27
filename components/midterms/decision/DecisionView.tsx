@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PencilIcon } from "../icons";
 import { encodeShare, GRID_SIZES, openSpot, PANELS, panelId, place, type GridLayout, type GridSize, type Panel } from "@/lib/midterms/decisionView";

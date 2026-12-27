@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Script from "next/script";
 import { Archivo, Inter, Public_Sans } from "next/font/google";
 import { AccountProvider } from "@/components/AccountProvider";

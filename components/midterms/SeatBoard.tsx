@@ -1,5 +1,5 @@
 // Rendered inside the tracker's client components.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useMemo } from "react";
 import { EARLY_REPORTING, favoredSide, isCompetitive, isEarly, isTossup, statusOf, tierOf } from "@/lib/midterms/explore";
 import { holderOf, outcomeOf } from "@/lib/midterms/holders";

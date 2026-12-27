@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon } from "./icons";
 import type { FoundRace } from "@/lib/midterms/civic";

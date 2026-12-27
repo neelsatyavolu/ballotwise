@@ -1,5 +1,5 @@
 // Rendered inside the Forecast tab: the most competitive races, closest to a coin flip first.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useMemo, useState } from "react";
 import { safeSide } from "@/lib/midterms/explore";
 import type { ForecastOffice } from "@/lib/midterms/forecastTab";

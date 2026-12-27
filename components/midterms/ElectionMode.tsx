@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { explore, fromQuery, QUERY_KEYS, toQuery, type Filters } from "@/lib/midterms/explore";
 import { stampTime } from "@/lib/midterms/polls";

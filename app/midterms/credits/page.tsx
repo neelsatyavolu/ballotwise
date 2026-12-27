@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ModeNav } from "@/components/midterms/ModeNav";
 import { SANTA_CLARA_RESULTS } from "@/lib/midterms/view";
 import "../midterms.css";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useDeskDetail } from "./useDeskDetail";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { parseWeights, resize } from "@/lib/midterms/columns";
 import { closestFirst, isCalled, watchFirst } from "@/lib/midterms/explore";

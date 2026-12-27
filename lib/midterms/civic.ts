@@ -2,7 +2,7 @@ import type { Db } from "../auth/accounts";
 import { coverageOf, type Coverage } from "./coverage";
 import { z } from "zod";
 import { applyRatings, blankDetail, blankResults, ELECTION_DATE, isTestData, raceDetail, resultsHidden, summarize, summarizeOther, type Office, type RaceDetail, type RaceSummary, type RatedRace } from "./races";
-import { stateFinal } from "./polls";
+import { countSettled, stateFinal } from "./polls";
 import { STATE_NAMES } from "./view";
 
 // civicAPI (civicapi.org): free, keyless live results sourced from each Secretary of State. Its terms ask for attribution.
@@ -32,6 +32,13 @@ export const FRESH_MS = 15_000;
  * this, with room for a skipped write (WRITE_EVERY_MS) and a slow refresh.
  */
 export const SERVE_STALE_MS = 3 * 60_000;
+/** The same two limits once the count is over: under the cron's hour so each run refreshes, and with room for a missed one. */
+const SETTLED_FRESH_MS = 55 * 60_000;
+const SETTLED_SERVE_STALE_MS = 3 * 60 * 60_000;
+/** How long results count as fresh at `now`: FRESH_MS until the count is over. */
+export const freshFor = (now: number) => (countSettled(now) ? SETTLED_FRESH_MS : FRESH_MS);
+/** How old a catalog a page view is served at once at `now`: SERVE_STALE_MS until the count is over. */
+export const serveStaleFor = (now: number) => (countSettled(now) ? SETTLED_SERVE_STALE_MS : SERVE_STALE_MS);
 /**
  * How long a page view waits on civicAPI when it has an older catalog to fall back on. Past this it gets that
  * catalog marked stale, and the fetch finishes after the response for the next view.
@@ -462,14 +469,14 @@ export async function fetchCatalog(
   budget = REFRESH_BUDGET_MS,
 ): Promise<Fetched<{ races: RaceSummary[]; coverage: Coverage }>> {
   // The memo holds races without ratings; each caller's ratings are attached on the way out.
-  if (catalogMemo && now - catalogMemo.at < FRESH_MS) return served(catalogMemo, ratings, false);
+  if (catalogMemo && now - catalogMemo.at < freshFor(now)) return served(catalogMemo, ratings, false);
   const revalidate = serveStale && background ? background : null;
-  if (revalidate && catalogMemo && now - catalogMemo.at < SERVE_STALE_MS) return refreshAfter(catalogMemo, ratings, now, revalidate, budget, db);
+  if (revalidate && catalogMemo && now - catalogMemo.at < serveStaleFor(now)) return refreshAfter(catalogMemo, ratings, now, revalidate, budget, db);
   // An isolate left idle past SERVE_STALE_MS holds an old catalog, while the cron keeps D1's newer: serve D1's at
   // once, as a fresh isolate does, rather than wait up to WAIT_MS on civicAPI.
   if (revalidate && catalogMemo && db) {
     const stored = fromSnapshots(await readRaceSnapshots(db));
-    if (stored && catalogMemo && stored.at > catalogMemo.at && now - stored.at < SERVE_STALE_MS) {
+    if (stored && catalogMemo && stored.at > catalogMemo.at && now - stored.at < serveStaleFor(now)) {
       catalogMemo = stored;
       return refreshAfter(stored, ratings, now, revalidate, budget, db);
     }
@@ -479,7 +486,7 @@ export async function fetchCatalog(
   const snapshots = warm || !db ? Promise.resolve(null) : readRaceSnapshots(db);
   if (revalidate && !warm) {
     const stored = fromSnapshots(await snapshots);
-    if (stored && now - stored.at < SERVE_STALE_MS) {
+    if (stored && now - stored.at < serveStaleFor(now)) {
       catalogMemo = stored;
       return refreshAfter(stored, ratings, now, revalidate, budget, db);
     }
@@ -547,7 +554,7 @@ async function load(now: number, budget: number, db: Db | undefined, background:
 
 /** Serves `memo` now and starts one refresh from civicAPI after the response, unless one is already running. */
 function refreshAfter(memo: Stored, ratings: readonly RatedRace[], now: number, background: (work: Promise<unknown>) => void, budget: number, db?: Db) {
-  if (stuck(now)) {
+  if (now - memo.at >= freshFor(now) && stuck(now)) {
     background(latest(now, budget, db, background, memo, Promise.resolve(null)).catch((err) => console.error("midterms catalog refresh failed:", err)));
   }
   return served(memo, ratings, false);
@@ -588,7 +595,7 @@ async function kept<T>(key: string): Promise<Memo<T> | null> {
 
 export async function fetchRace(summary: RaceSummary, now: number, baseline: Readonly<Record<string, readonly [number, number, number]>>): Promise<Fetched<{ race: RaceDetail }>> {
   const memo = raceMemo.get(summary.id);
-  if (memo && now - memo.at < FRESH_MS) return { race: memo.value, fetchedAt: memo.at, stale: false };
+  if (memo && now - memo.at < freshFor(now)) return { race: memo.value, fetchedAt: memo.at, stale: false };
   try {
     const input = await civic(`race/${summary.id}`, Date.now() + RACE_WAIT_MS);
     const detail = raceDetail(summary, input, baseline, now);
@@ -637,7 +644,7 @@ export function withColors(detail: RaceDetail, colors: ReadonlyMap<string, strin
  */
 export async function fetchOtherRace(id: number, now: number, baseline: Readonly<Record<string, readonly [number, number, number]>>): Promise<Fetched<{ race: RaceDetail }> | null> {
   const memo = otherMemo.get(id);
-  if (memo && now - memo.at < (memo.value ? FRESH_MS : MISSING_MS)) return memo.value ? { race: memo.value, fetchedAt: memo.at, stale: false } : null;
+  if (memo && now - memo.at < (memo.value ? freshFor(now) : MISSING_MS)) return memo.value ? { race: memo.value, fetchedAt: memo.at, stale: false } : null;
   let input: unknown;
   try {
     input = await civic(`race/${id}`);
@@ -716,7 +723,7 @@ export async function searchLive(query: string, now: number): Promise<{ races: R
   const memo = areaMemo.get(key);
   let answer = memo?.value;
   let stale = false;
-  if (!memo || now - memo.at >= FRESH_MS) {
+  if (!memo || now - memo.at >= freshFor(now)) {
     try {
       // A page waits on several of these at once (Near you), so each gets SEARCH_WAIT_MS, not civicAPI's whole timeout.
       answer = await civic(`race/search?query=${encodeURIComponent(query)}&country=US&limit=100`, Date.now() + SEARCH_WAIT_MS);

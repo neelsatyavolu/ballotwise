@@ -9,7 +9,7 @@ import { fetchCatalog, resetCivicMemo } from "../lib/midterms/civic";
 import { raceLabel } from "../lib/midterms/view";
 import { testDb } from "./sqlite-db";
 
-const NOW = 1_800_000_000_000; // 2027, after the polls opened
+const NOW = Date.parse("2026-11-20T08:00:00Z"); // after the polls closed, while the count is still going
 const BEFORE_POLLS = Date.parse("2026-10-20T00:00:00Z");
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8"));
 

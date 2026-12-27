@@ -1,7 +1,7 @@
 "use client";
 
 // The voter's best matches from their Ballotwise guides, marked on the tracker's candidate tables.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useSyncExternalStore } from "react";
 import { useAccount } from "@/components/AccountProvider";
 import { api } from "@/lib/client";

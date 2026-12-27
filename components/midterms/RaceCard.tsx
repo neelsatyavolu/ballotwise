@@ -1,5 +1,5 @@
 // Rendered inside the tracker's client components.
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRef } from "react";
 import { stampTime, stateFinal, zoneAbbr } from "@/lib/midterms/polls";
 import { lead, raceLabel, RATING_LABEL, seatGap, signalLine, type RaceSummary } from "@/lib/midterms/view";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { blank, decodeShare, fromSections, isGrid, template, TEMPLATES, type GridLayout, type TemplateId } from "@/lib/midterms/decisionView";

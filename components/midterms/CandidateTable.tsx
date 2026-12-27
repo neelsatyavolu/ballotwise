@@ -1,5 +1,5 @@
 // Rendered inside the tracker's client components.
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { CSSProperties, ReactNode } from "react";
 import { isEarly } from "@/lib/midterms/explore";
 import { ballotOrder, fmt, partyTag, seatGap, type RaceSummary } from "@/lib/midterms/view";

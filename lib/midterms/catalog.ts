@@ -2,18 +2,20 @@ import type { Db } from "../auth/accounts";
 import { cachedPulse } from "../ddhq/pulse";
 import { withDeskCalls, withDeskSeats } from "./deskCalls";
 import { agrees, recordCalls, type Call } from "./calls";
-import { CivicError, CRON_REFRESH_BUDGET_MS, fetchCatalog, fetchOtherRace, fetchRace, FRESH_MS } from "./civic";
+import { CivicError, CRON_REFRESH_BUDGET_MS, fetchCatalog, fetchOtherRace, fetchRace, FRESH_MS, serveStaleFor } from "./civic";
 import { fetchCountyRace, isCountyRace } from "./county";
 import { BASELINE_2024 } from "./data";
 import { raceHistory, recordHistory } from "./history";
 import { evidenceAt, raceKey, ratedRaces, readOdds, refreshOdds } from "./odds";
 import { withPast } from "./pastMargins";
-import { electionModeDefault } from "./polls";
+import { countSettled, electionModeDefault } from "./polls";
 import { balance, type RaceSummary } from "./races";
 
 export const UNAVAILABLE = "Live results are unavailable right now. They'll come back on their own; try again in a minute.";
 /** Ratings older than this are refreshed in the background on the next page load (the cron job normally keeps them fresh). */
 const ODDS_STALE_MS = 10 * 60 * 1000;
+/** The same once the count is over, when the cron re-rates hourly. */
+const SETTLED_ODDS_STALE_MS = 3 * 60 * 60 * 1000;
 
 /**
  * Every race with no ratings attached, for jobs that compute ratings and for routes that only look a race up by id.
@@ -31,7 +33,7 @@ export async function bareRaces(now: number, db?: Db, background?: (work: Promis
 export async function overview(db: Db, now: number, background: (work: Promise<unknown>) => void) {
   const odds = await readOdds(db, now);
   // Live results never wait on the markets: a missing or stale snapshot is rebuilt after the response.
-  if (!odds || now - odds.at > ODDS_STALE_MS) {
+  if (!odds || now - odds.at > (countSettled(now) ? SETTLED_ODDS_STALE_MS : ODDS_STALE_MS)) {
     background(bareRaces(now, db).then((races) => refreshOdds(db, races, now)).catch((err) => console.error("midterms odds refresh failed:", err)));
   }
   const catalog = await fetchCatalog(now, ratedRaces(odds), db, background, true);
@@ -72,7 +74,7 @@ export const STALE_AFTER_MS = FRESH_MS + 15_000;
  * catalog's own `stale`.
  */
 export const isStale = (fetched: { stale: boolean; fetchedAt: number }, now: number) =>
-  fetched.stale || (electionModeDefault(now) && now - fetched.fetchedAt > STALE_AFTER_MS);
+  fetched.stale || (electionModeDefault(now) && now - fetched.fetchedAt > (countSettled(now) ? serveStaleFor(now) : STALE_AFTER_MS));
 
 /**
  * A race with its recorded call and `calledFor`, or with `callPending` when the call disagrees with the race's current

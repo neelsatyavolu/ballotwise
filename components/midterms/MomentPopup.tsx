@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { momentKey, moments, type Moment } from "@/lib/midterms/moments";
 import { stampTime } from "@/lib/midterms/polls";

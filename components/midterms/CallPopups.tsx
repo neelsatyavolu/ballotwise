@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { callAlert, isFlip, popsUp, type CallAlert } from "@/lib/midterms/callAlert";
 import { clockNow, simAt } from "@/lib/midterms/clock";

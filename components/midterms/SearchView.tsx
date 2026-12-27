@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useMemo, useState } from "react";
 import { foundGroup, matchedCandidates, matchTracked, splitPlace, untracked, type SearchGroup } from "@/lib/midterms/search";
 import { SANTA_CLARA_RESULTS, STATE_NAMES, type Overview } from "@/lib/midterms/view";
