@@ -108,7 +108,7 @@ export function ForecastRaces({ office, races, limit }: { office: ForecastOffice
               return (
                 <tr key={r.id} className={r.rating === "tossup" ? "watch" : undefined}>
                   <td>
-                    <Link href={`/midterms/${r.id}`}>{forecastName(r)}</Link>
+                    <Link href={`/elections/${r.id}`}>{forecastName(r)}</Link>
                   </td>
                   <td className="chance">{odds && <ChanceBar odds={odds} />}</td>
                   <td className="num" style={fav ? { color: INK[fav.party] } : undefined}>

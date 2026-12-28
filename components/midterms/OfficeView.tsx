@@ -28,7 +28,7 @@ import { LiveChance } from "./LiveChance";
 import { RaceTip } from "./RaceTip";
 
 const TITLE: Record<Office, string> = { senate: "Senate", house: "House", governor: "Governors", measure: "Ballot measures" };
-const HREF = { senate: "/midterms/senate", house: "/midterms/house", governor: "/midterms/governor", measure: "/midterms/measures" } as const;
+const HREF = { senate: "/elections/senate", house: "/elections/house", governor: "/elections/governor", measure: "/elections/measures" } as const;
 
 /** Specials sort after a state's regular race, so the regular one colors the state. */
 export const regularFirst = (a: RaceSummary, b: RaceSummary) => Number(/special/i.test(a.title)) - Number(/special/i.test(b.title));
@@ -290,7 +290,7 @@ export function OfficeView({ office, initialState }: { office: Office; initialSt
                       </ul>
                       <MapModeSwitch modes={mapModes.modes} mode={mode} onChange={setMapMode} note={view?.note} />
                       <p className="small">
-                        <Link href={`/midterms/${shown.id}`}>Full results and every county →</Link>
+                        <Link href={`/elections/${shown.id}`}>Full results and every county →</Link>
                       </p>
                       {detail.data && !countyFills?.size && <p className="muted small">This state reports by town, so the county map stays blank.</p>}
                       {counting && shownDetail && <LiveChance race={shownDetail} />}
@@ -306,7 +306,7 @@ export function OfficeView({ office, initialState }: { office: Office; initialSt
               )}
             </aside>
           </div>
-          <p className="muted small mt-source"><Link href="/midterms/credits">Sources and credits</Link></p>
+          <p className="muted small mt-source"><Link href="/elections/credits">Sources and credits</Link></p>
         </>
       )}
     </div>

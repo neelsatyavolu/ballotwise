@@ -99,7 +99,7 @@ export function ChatDock({ ref, open, onOpenChange, openDashboard, onChanged }: 
             <div className="mt-chat-body stack">
               <p>Sign in to ask Grok about any race, forecast, poll or result, and have it build dashboards of the races you care about.</p>
               <p>
-                <Link href="/signin?next=/midterms" className="btn">Sign in</Link>
+                <Link href="/signin?next=/elections" className="btn">Sign in</Link>
               </p>
             </div>
           ) : grok !== "connected" ? (

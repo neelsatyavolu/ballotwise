@@ -24,7 +24,7 @@ function data(races: RaceSummary[], callEvents: CallEvent[]) {
 describe("election-night moments", () => {
   it("flags a toss-up or lean seat changing party", () => {
     const [m] = moments(data([race(1, "NC", { rating: "tossup" })], [event(1, 1, { winner: "Roy Cooper" })]));
-    expect(m).toMatchObject({ key: "call:1:call:Roy Cooper", kicker: "D gain", side: "D", href: "/midterms/1" });
+    expect(m).toMatchObject({ key: "call:1:call:Roy Cooper", kicker: "D gain", side: "D", href: "/elections/1" });
     expect(m.body).toBe("Roy Cooper (D) wins, taking the seat from Republicans.");
     expect(moments(data([race(1, "NC", { rating: "lean-r" })], [event(1, 1, { winner: "Roy Cooper" })]))).toHaveLength(1);
   });

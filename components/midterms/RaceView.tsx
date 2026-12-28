@@ -34,7 +34,7 @@ type Fetched = { race: RaceDetail; fetchedAt: number; stale: boolean; history?: 
 const pollDay = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : iso);
 /** The race map's views: the office maps' four, then how much is in and the 2024 presidential vote. */
 type RaceMapMode = MapMode | Exclude<Mode, "results">;
-const SCREEN = { senate: "/midterms/senate", house: "/midterms/house", governor: "/midterms/governor", measure: "/midterms/measures" } as const;
+const SCREEN = { senate: "/elections/senate", house: "/elections/house", governor: "/elections/governor", measure: "/elections/measures" } as const;
 
 export function RaceView({ id }: { id: number }) {
   const path = `/api/midterms/race/${id}`;
@@ -140,10 +140,10 @@ export function RaceView({ id }: { id: number }) {
 
   return (
     <div className="wrap mt">
-      <ModeNav current={race.local ? "/midterms" : SCREEN[race.office]} />
+      <ModeNav current={race.local ? "/elections" : SCREEN[race.office]} />
       <nav className="mt-crumbs small" aria-label="Breadcrumb">
         {/* A race found by search has no office screen; it sits under the overview's other races. */}
-        <Link href="/midterms">Midterms 2026</Link> › {race.local ? STATE_NAMES[race.state] ?? race.state : <Link href={`${SCREEN[race.office]}?state=${race.state}`}>{STATE_NAMES[race.state] ?? race.state}</Link>} › {race.local ? race.local.type || "Other races" : OFFICE_LABEL[race.office]}
+        <Link href="/elections">Elections</Link> › {race.local ? STATE_NAMES[race.state] ?? race.state : <Link href={`${SCREEN[race.office]}?state=${race.state}`}>{STATE_NAMES[race.state] ?? race.state}</Link>} › {race.local ? race.local.type || "Other races" : OFFICE_LABEL[race.office]}
       </nav>
       <header className="mt-race-head">
         <div className="mt-race-title">
@@ -212,7 +212,7 @@ export function RaceView({ id }: { id: number }) {
               : called && !race.source
                 ? `${called.name} was declared the winner by civicAPI's decision desk, not AP or Decision Desk HQ. `
                 : ""}
-            * Incumbent. <Link href="/midterms/credits">Sources and credits</Link>
+            * Incumbent. <Link href="/elections/credits">Sources and credits</Link>
           </p>
           {race.office !== "measure" && <RaceInsights race={race} ddhq={active} pollsExpected={!!(loaded ?? race).signal?.polls} forecast={false} />}
           {race.office !== "measure" && race.total === 0 && <MarketPanel raceId={race.id} expected={!!(loaded ?? race).signal?.market} />}

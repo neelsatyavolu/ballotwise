@@ -1,7 +1,7 @@
 /*
  * Ballotwise voter guide: civic information set like public print (after the Park Service's Unigrid brochures).
  * Neutral paper, white panels, black title bands, one map green for actions and the voter's own marks.
- * The /midterms tracker keeps its dark terminal (app/midterms/terminal.css); everything below the header and
+ * The /elections tracker keeps its dark terminal (app/elections/terminal.css); everything below the header and
  * footer is scoped away from it, so neither stylesheet reaches the other.
  */
 :root {

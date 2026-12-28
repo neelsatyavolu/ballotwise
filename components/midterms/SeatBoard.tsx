@@ -122,7 +122,7 @@ export function SeatBoard({ races, selected, onState, matching, mode }: { races:
             </button>
             <div className="mt-board-seats">
               {list.map((r) => (
-                <Link key={r.id} href={`/midterms/${r.id}`} tabIndex={-1} className={`mt-seat${outcomeOf(r)?.gain ? " gain" : ""}${isTossup(r) ? " watch" : isCompetitive(r) ? " lean" : ""}${matching.has(r.id) ? "" : " dim"}`} style={{ background: seatFill(r, mode, counting) }} aria-label={seatSummary(r)} title={seatSummary(r)}>
+                <Link key={r.id} href={`/elections/${r.id}`} tabIndex={-1} className={`mt-seat${outcomeOf(r)?.gain ? " gain" : ""}${isTossup(r) ? " watch" : isCompetitive(r) ? " lean" : ""}${matching.has(r.id) ? "" : " dim"}`} style={{ background: seatFill(r, mode, counting) }} aria-label={seatSummary(r)} title={seatSummary(r)}>
                   {r.district || "AL"}
                 </Link>
               ))}

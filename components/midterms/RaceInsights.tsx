@@ -132,7 +132,7 @@ function ForecastCard({ race, forecast, history, loading }: { race: RaceSummary;
             </div>
           )}
         </dl>
-        <Link className="mt-mk-src small" href="/midterms/methodology">
+        <Link className="mt-mk-src small" href="/elections/methodology">
           How the forecast works →
         </Link>
         </details>
@@ -213,7 +213,7 @@ function PollsCard({ polls }: { polls: RacePolls }) {
         </button>
       )}
       <p className="muted small">
-        Polls from <a href="https://votehub.com/polls">VoteHub</a> (CC BY 4.0) · <Link href="/midterms/methodology#polls">How the average works</Link>
+        Polls from <a href="https://votehub.com/polls">VoteHub</a> (CC BY 4.0) · <Link href="/elections/methodology#polls">How the average works</Link>
       </p>
     </div>
   );

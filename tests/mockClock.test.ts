@@ -9,7 +9,7 @@ function browser() {
     removeItem: (k: string) => void store.delete(k),
   };
   vi.stubGlobal("localStorage", localStorage);
-  vi.stubGlobal("window", { addEventListener: vi.fn(), location: { href: "https://x.test/midterms/wall/senate", reload: vi.fn(), assign: vi.fn() } });
+  vi.stubGlobal("window", { addEventListener: vi.fn(), location: { href: "https://x.test/elections/wall/senate", reload: vi.fn(), assign: vi.fn() } });
   return store;
 }
 

@@ -41,7 +41,7 @@ export function AiDashboards({ races, dashboards, openId, onOpen, onRename, onDe
         <h2>Have Grok build your dashboards</h2>
         <p>Describe what you want to follow on election night, and Grok picks and groups the races. Keep as many dashboards as you like and edit them by chatting.</p>
         <p>
-          <Link href="/signin?next=/midterms" className="btn">Sign in</Link>
+          <Link href="/signin?next=/elections" className="btn">Sign in</Link>
         </p>
       </div>
     );
@@ -63,7 +63,7 @@ export function AiDashboards({ races, dashboards, openId, onOpen, onRename, onDe
         <button type="button" className="mt-dash-new" onClick={() => onAsk("", true)}>
           + New dashboard
         </button>
-        <Link href="/midterms/dashboards" className="mt-dash-new">Decision View dashboards →</Link>
+        <Link href="/elections/dashboards" className="mt-dash-new">Decision View dashboards →</Link>
       </div>
       {error && <p className="error small">{error}</p>}
 
@@ -101,11 +101,11 @@ export function AiDashboards({ races, dashboards, openId, onOpen, onRename, onDe
             )}
             <div className="mt-dash-tools">
               {isGrid(open.layout) ? (
-                <Link href={`/midterms/dashboards/${open.id}`} className="btn secondary">Open in Decision View</Link>
+                <Link href={`/elections/dashboards/${open.id}`} className="btn secondary">Open in Decision View</Link>
               ) : (
                 <>
                   <button type="button" className="btn secondary" onClick={() => onAsk("", false)}>Edit with Grok</button>
-                  <Link href={`/midterms/dashboards/new?from=${open.id}`} className="btn quiet">Edit as grid</Link>
+                  <Link href={`/elections/dashboards/new?from=${open.id}`} className="btn quiet">Edit as grid</Link>
                 </>
               )}
               <button type="button" className="btn quiet" onClick={() => setRenaming(open.id)}>Rename</button>

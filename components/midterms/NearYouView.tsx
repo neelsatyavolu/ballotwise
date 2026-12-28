@@ -102,7 +102,7 @@ function Section({ part, stars, onStar }: { part: Part; stars: number[] | null; 
 function Shell({ children, head }: { children: ReactNode; head?: ReactNode }) {
   return (
     <div className="wrap mt">
-      <ModeNav current="/midterms/near-you" />
+      <ModeNav current="/elections/near-you" />
       <header className="mt-hero">
         <h1>Near you</h1>
         {head}
@@ -122,7 +122,7 @@ export function NearYouView() {
   const favorites = useStars();
 
   if (loading) return <Shell><OfficeSkeleton /></Shell>;
-  if (!user) return <Shell><Ask title="Follow the races on your ballot" text="Sign in and add your home address to see your governor, Senate, House, legislative, city and school races in one place, live on election night, with a map of your county." href="/signin?next=/midterms/near-you" action="Sign in" /></Shell>;
+  if (!user) return <Shell><Ask title="Follow the races on your ballot" text="Sign in and add your home address to see your governor, Senate, House, legislative, city and school races in one place, live on election night, with a map of your county." href="/signin?next=/elections/near-you" action="Sign in" /></Shell>;
   if (!live.data) return <Shell>{live.error ? <p className="error">{live.error}</p> : <OfficeSkeleton />}</Shell>;
 
   const { local, fetchedAt, stale } = live.data;
@@ -183,7 +183,7 @@ export function NearYouView() {
       </div>
       <p className="muted small mt-source">
         Matched from your saved address, which your <Link href="/ballot">ballot page</Link> uses too. Local results from{" "}
-        {ddhq ? <a href="https://votes.decisiondeskhq.com">Decision Desk HQ</a> : county ? <a href={SANTA_CLARA_RESULTS}>Santa Clara County</a> : <a href="https://civicapi.org">civicAPI</a>}; the rest from civicAPI{ddhq ? ", with Decision Desk HQ's counts for statewide measures where it has more" : ""}. <Link href="/midterms/credits">Sources and credits</Link>
+        {ddhq ? <a href="https://votes.decisiondeskhq.com">Decision Desk HQ</a> : county ? <a href={SANTA_CLARA_RESULTS}>Santa Clara County</a> : <a href="https://civicapi.org">civicAPI</a>}; the rest from civicAPI{ddhq ? ", with Decision Desk HQ's counts for statewide measures where it has more" : ""}. <Link href="/elections/credits">Sources and credits</Link>
       </p>
     </Shell>
   );

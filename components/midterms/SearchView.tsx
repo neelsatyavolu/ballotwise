@@ -50,7 +50,7 @@ function FoundRows({ races }: { races: FoundRace[] }) {
           {races.map((r) => (
             <tr key={r.id}>
               <td>
-                <Link href={r.url ?? `/midterms/${r.id}`}>{r.title}</Link>
+                <Link href={r.url ?? `/elections/${r.id}`}>{r.title}</Link>
                 {/* Phones drop the office and state columns and show them here instead. */}
                 <span className="mt-row-about mt-found-where">{[r.type, STATE_NAMES[r.state] ?? r.state].filter(Boolean).join(" · ")}</span>
               </td>
@@ -106,7 +106,7 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
 
   return (
     <div className="wrap mt mt-search-page">
-      <ModeNav current="/midterms/search" />
+      <ModeNav current="/elections/search" />
       <header className="mt-hero">
         <h1>Search</h1>
         <span className="mt-kicker">Every race on the ballot</span>

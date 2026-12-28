@@ -140,7 +140,7 @@ const RaceTile = memo(
       )}
       <header className="mt-tile-head">
         <div className="mt-tile-title">
-          <Link href={`/midterms/${race.id}`}>{shortLabel(race)}</Link>
+          <Link href={`/elections/${race.id}`}>{shortLabel(race)}</Link>
           {sub && <span className="mt-tile-sub" title={subTitle ?? sub}>{sub}</span>}
         </div>
         <RcvFlag race={race} />

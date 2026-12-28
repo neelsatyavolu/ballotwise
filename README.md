@@ -2,7 +2,7 @@
 
 A nonpartisan voter guide. Look up any race and see every candidate's positions side by side, each claim linked to its source. Add your address and Ballotwise finds every contest on your ballot, including judges and ballot measures, researches each one in the background, and tracks which ones you've voted in.
 
-It also has a live tracker for the 2026 midterms at `/midterms`: results, county maps and race ratings for every House, Senate and Governor race and statewide ballot measure. A native iOS app for the tracker, with push alerts for race calls, is in [`ios/`](ios/README.md).
+It also has a live tracker for US elections at `/elections`, now showing the 2026 midterms: results, county maps and race ratings for every House, Senate and Governor race and statewide ballot measure. A native iOS app for the tracker, with push alerts for race calls, is in [`ios/`](ios/README.md).
 
 Live at **https://ballotwise.xanom.co**.
 

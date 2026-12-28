@@ -7,19 +7,19 @@ import { Companion } from "./Companion";
 import { MockElection } from "./MockElection";
 
 const MODES = [
-  { href: "/midterms", label: "Overview" },
-  { href: "/midterms/near-you", label: "Near you" },
-  { href: "/midterms/senate", label: "Senate" },
-  { href: "/midterms/house", label: "House" },
-  { href: "/midterms/governor", label: "Governor" },
-  { href: "/midterms/measures", label: "Ballot measures" },
-  { href: "/midterms/early-vote", label: "Early vote" },
-  { href: "/midterms/forecast", label: "Forecast" },
-  { href: "/midterms/past", label: "Past results" },
-  { href: "/midterms/dashboards", label: "Dashboards" },
-  { href: "/midterms/search", label: "Search" },
+  { href: "/elections", label: "Overview" },
+  { href: "/elections/near-you", label: "Near you" },
+  { href: "/elections/senate", label: "Senate" },
+  { href: "/elections/house", label: "House" },
+  { href: "/elections/governor", label: "Governor" },
+  { href: "/elections/measures", label: "Ballot measures" },
+  { href: "/elections/early-vote", label: "Early vote" },
+  { href: "/elections/forecast", label: "Forecast" },
+  { href: "/elections/past", label: "Past results" },
+  { href: "/elections/dashboards", label: "Dashboards" },
+  { href: "/elections/search", label: "Search" },
   // Only offered on wide screens (see .mt-mode-wide), where the three dashboards fit side by side.
-  { href: "/midterms/side-by-side", label: "Side by side", wide: true },
+  { href: "/elections/side-by-side", label: "Side by side", wide: true },
 ] as const;
 
 export type ModeHref = (typeof MODES)[number]["href"];

@@ -78,7 +78,7 @@ function fromEvent(e: CallEvent, r: RaceSummary): Moment | null {
   return {
     key: momentKey(e),
     title: label(r),
-    href: `/midterms/${r.id}`,
+    href: `/elections/${r.id}`,
     at: e.at,
     kicker: `${side} gain`,
     body: `${who(e.winner, e.party)} wins, taking the seat from ${holder === "I" ? "an independent" : PARTY[holder]}.`,

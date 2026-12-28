@@ -157,7 +157,7 @@ function CallList({ races, events: given, counts, office, children, privateSourc
           {(allGains ? gains : gains.slice(0, GAINS_SHOWN)).map((r) => {
             const o = outcomeOf(r)!;
             return (
-              <Link key={r.id} href={`/midterms/${r.id}`} className={`mt-flag gain p-${o.side}`}>
+              <Link key={r.id} href={`/elections/${r.id}`} className={`mt-flag gain p-${o.side}`}>
                 {shortLabel(r)} · {o.side} gain
               </Link>
             );
@@ -185,7 +185,7 @@ function CallList({ races, events: given, counts, office, children, privateSourc
               <li key={callKey(e)} className={`${isNew(e) ? "new" : ""}${current ? "" : " old"}`}>
                 <time className="muted" dateTime={new Date(e.at).toISOString()}>{stampTime(e.at)}</time>
                 <span className="mt-el-call-main">
-                  <Link href={`/midterms/${r.id}`}>{shortLabel(r)}</Link>
+                  <Link href={`/elections/${r.id}`}>{shortLabel(r)}</Link>
                   {scope === "all" && <span className="mt-el-call-office muted small"> {r.office === "measure" ? "measure" : OFFICE_LABEL[r.office].toLowerCase()}</span>}
                   {e.winner ? (
                     <span className="mt-el-call-who">

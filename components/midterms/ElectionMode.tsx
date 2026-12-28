@@ -16,7 +16,7 @@ import { SeatBoard, type FillMode } from "./SeatBoard";
 import { RailContext } from "./railSplit";
 
 const OFFICES: (Office | "all")[] = ["senate", "house", "governor", "measure", "all"];
-const HREF = { senate: "/midterms/senate", house: "/midterms/house", governor: "/midterms/governor", measure: "/midterms/measures" } as const;
+const HREF = { senate: "/elections/senate", house: "/elections/house", governor: "/elections/governor", measure: "/elections/measures" } as const;
 
 /** Filters live in the URL so a view can be shared or bookmarked; other query parameters are left alone. */
 function useUrlFilters() {
@@ -125,7 +125,7 @@ export function ElectionMode({ data, stars }: { data: Overview; stars: ReturnTyp
               </div>
             )}
             <Link href={HREF[mapOffice]} className="small">County maps →</Link>
-            <Link href="/midterms/side-by-side" className="small mt-mode-wide">Side by side →</Link>
+            <Link href="/elections/side-by-side" className="small mt-mode-wide">Side by side →</Link>
           </div>
           {mapOffice === "house" ? <SeatBoard races={data.races} selected={f.states} onState={pickState} matching={matching} mode={fillMode} /> : <ElectionMap office={mapOffice} races={data.races} selected={f.states} onState={pickState} mode={fillMode} />}
         </div>
@@ -142,8 +142,8 @@ export function ElectionMode({ data, stars }: { data: Overview; stars: ReturnTyp
       </RailContext.Provider>
 
       <p className="muted small mt-source">
-        <Link href="/midterms/credits">Sources and credits</Link>
-        {stars.guest && <> Your stars are saved in this browser; <Link href="/signin?next=/midterms">sign in</Link> to keep them on every device.</>}
+        <Link href="/elections/credits">Sources and credits</Link>
+        {stars.guest && <> Your stars are saved in this browser; <Link href="/signin?next=/elections">sign in</Link> to keep them on every device.</>}
       </p>
     </div>
   );

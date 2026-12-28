@@ -51,7 +51,7 @@ function Picker({ layout, adding, setAdding, apply }: { layout: GridLayout; addi
  * One Decision View dashboard: its name, grid size, share and present controls, and the board. `onSave` gets each
  * settled change; without it the dashboard is read-only (a shared link), with `onCopy` offering to keep a copy.
  */
-export function DecisionView({ layout: initial, onSave, onCopy, popout = false, backHref = "/midterms/dashboards" }: { layout: GridLayout; onSave?: (layout: GridLayout) => Promise<boolean>; onCopy?: () => void; popout?: boolean; backHref?: string }) {
+export function DecisionView({ layout: initial, onSave, onCopy, popout = false, backHref = "/elections/dashboards" }: { layout: GridLayout; onSave?: (layout: GridLayout) => Promise<boolean>; onCopy?: () => void; popout?: boolean; backHref?: string }) {
   const [layout, setLayout] = useState(initial);
   const [adding, setAdding] = useState<{ only?: Panel } | null>(null);
   const [renaming, setRenaming] = useState(false);
@@ -93,7 +93,7 @@ export function DecisionView({ layout: initial, onSave, onCopy, popout = false, 
     setTimeout(() => setNote(null), 2500);
   };
   const copyLink = async () => {
-    const url = `${window.location.origin}/midterms/dashboards/view?d=${encodeShare(layout)}`;
+    const url = `${window.location.origin}/elections/dashboards/view?d=${encodeShare(layout)}`;
     try {
       await navigator.clipboard.writeText(url);
       flash("Link copied. Anyone with it can view this dashboard.");

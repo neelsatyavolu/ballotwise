@@ -114,7 +114,7 @@ export function CandidateTable({ race, status, left = null, limit, short = false
         {(hidden > 0 || pickLine.length > 0) && (
           <tr className="mt-ct-more">
             <td colSpan={cols}>
-              {hidden > 0 && <Link href={`/midterms/${race.id}`}>+{hidden} more</Link>}
+              {hidden > 0 && <Link href={`/elections/${race.id}`}>+{hidden} more</Link>}
               {found && pickLine.length > 0 && <>{hidden > 0 && " "}<PickTag found={found} name={pickLine[0]} label={`Your match: ${pickLine.map(nameOf).join(", ")}`} /></>}
             </td>
           </tr>

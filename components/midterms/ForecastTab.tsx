@@ -21,7 +21,7 @@ export type ForecastView = "overview" | ForecastOffice;
 
 const OFFICES: ForecastOffice[] = ["house", "senate", "governor"];
 const TITLE: Record<ForecastView, string> = { overview: "Overview", house: "House", senate: "Senate", governor: "Governor" };
-const HREF: Record<ForecastView, string> = { overview: "/midterms/forecast", house: "/midterms/forecast/house", senate: "/midterms/forecast/senate", governor: "/midterms/forecast/governor" };
+const HREF: Record<ForecastView, string> = { overview: "/elections/forecast", house: "/elections/forecast/house", senate: "/elections/forecast/senate", governor: "/elections/forecast/governor" };
 const CHAMBER: Record<ForecastOffice, string> = { house: "House", senate: "Senate", governor: "governorships" };
 
 /** Specials sort after a state's regular race, so the regular one colors the state. */
@@ -77,7 +77,7 @@ function ForecastMap({ office, races, updatedAt, flips }: { office: ForecastOffi
   }, [mine, office, updatedAt, flips]);
   const open = (key: string) => {
     const id = ids.get(key);
-    if (id) router.push(`/midterms/${id}`);
+    if (id) router.push(`/elections/${id}`);
   };
   return (
     <ZoomMap
@@ -205,13 +205,13 @@ export function ForecastTab({ view }: { view: ForecastView }) {
 
   return (
     <div className="wrap mt mt-fc">
-      <ModeNav current="/midterms/forecast" />
+      <ModeNav current="/elections/forecast" />
       <header className="mt-hero">
         <h1>{view === "overview" ? "Forecast" : `${TITLE[view]} forecast`}</h1>
         <span className="mt-kicker">{kicker}</span>
         <span className="mt-updated small">
           {updatedAt && `Updated ${STAMP.format(updatedAt)} · `}
-          <Link href={desk.enabled && desk.forecastStatus !== "error" ? "https://votes-docs.decisiondeskhq.com/forecast-methodology" : "/midterms/methodology"}>How it works</Link>
+          <Link href={desk.enabled && desk.forecastStatus !== "error" ? "https://votes-docs.decisiondeskhq.com/forecast-methodology" : "/elections/methodology"}>How it works</Link>
         </span>
       </header>
       {desk.enabled && desk.forecastStatus === "error" && <p className="error" role="status">{desk.forecastError} Retrying automatically.</p>}

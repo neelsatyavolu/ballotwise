@@ -50,7 +50,7 @@ function RaceRow({ r, star, onPick, selected, note, found, pulse, showPulse, sho
         {onPick ? (
           <button type="button" className="mt-linkish" title={full ?? label} onClick={() => onPick(r)}>{name}</button>
         ) : (
-          <Link href={`/midterms/${r.id}`} title={full ?? label}>{name}</Link>
+          <Link href={`/elections/${r.id}`} title={full ?? label}>{name}</Link>
         )}
         {note?.(r) ? <span className="mt-row-about">{note(r)}</span> : r.about && <span className="mt-row-about" title={r.about.text}>{r.about.text}</span>}
         {found && (

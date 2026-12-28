@@ -104,6 +104,11 @@ export function PastPanel({ electionId, onElection, summary, place, onNation, on
         <>
           {!place && election.office !== "president" ? <p className="mt-past-note">All {officeLabel.toLowerCase()} races in {when}, by party.</p> : null}
           <ResultsTable rows={rows} />
+          {election.precinctsIn && (!place || !election.precinctsIn.includes(place.st)) ? (
+            <p className="mt-past-note">
+              {place ? `${place.stateName}'s ${election.year} precincts aren't out yet, so the map stops at counties.` : `By county, and by precinct in the ${election.precinctsIn.length} states whose precincts are out: ${election.precinctsIn.join(", ")}.`}
+            </p>
+          ) : null}
         </>
       ) : (
         <p className="muted">
@@ -146,6 +151,10 @@ export function PastPanel({ electionId, onElection, summary, place, onNation, on
         from the <a href="https://github.com/MEDSL/2024-elections-official">MIT Election Lab</a>, and Alaska is shown by state House district, since
         the Times has no precincts there or in a few counties. Other years&rsquo; totals add up the precincts, so they can differ slightly from
         certified results.
+        For 2026, county results come from <a href="https://civicapi.org">civicAPI</a>, or from certified results where its count stopped
+        short: the state&rsquo;s own (Illinois, Kansas, New York) or <a href="https://en.wikipedia.org/wiki/2026_United_States_elections">Wikipedia&rsquo;s</a> tables
+        of them. This map was created using data from the <a href="https://redistrictingdatahub.org/">Redistricting Data Hub</a> (2026
+        precincts), for noncommercial, nonpartisan use under its <a href="https://redistrictingdatahub.org/terms-and-conditions/">terms</a>.
         The Swing view compares county results from the <a href="https://github.com/MEDSL/county-returns">MIT Election Lab</a> (2012,
         2016) and <a href="https://github.com/tonmcg/US_County_Level_Election_Results_08-24">Tony McGovern</a> (2020, 2024).
       </p>

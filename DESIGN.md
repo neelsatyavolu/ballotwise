@@ -216,6 +216,6 @@ White panel in the hairline grid: title and voted square on top, match or status
 - **Don't** use green for candidates' stances or for decoration.
 - **Don't** use shadows, rounded cards, gradients or uppercase tracked labels.
 
-## The /midterms tracker
+## The /elections tracker
 
-`/midterms` deliberately keeps the earlier dark results-terminal look. Its styles live in `app/midterms/terminal.css`, scoped under `:where(body:has(.mt-zone))`, with the `.mt-zone` wrapper in `app/midterms/layout.tsx`; its tokens are in `app/midterms/midterms.css`. It uses party hues because it reports counted votes, not candidate positions. Only `.site-header` and `.site-footer` are shared; guide styles in `app/globals.css` are scoped to `:where(body:not(:has(.mt-zone)))`, so neither stylesheet reaches the other.
+`/elections` deliberately keeps the earlier dark results-terminal look. Its styles live in `app/elections/terminal.css`, scoped under `:where(body:has(.mt-zone))`, with the `.mt-zone` wrapper in `app/elections/layout.tsx`; its tokens are in `app/elections/elections.css`. It uses party hues because it reports counted votes, not candidate positions. Only `.site-header` and `.site-footer` are shared; guide styles in `app/globals.css` are scoped to `:where(body:not(:has(.mt-zone)))`, so neither stylesheet reaches the other.

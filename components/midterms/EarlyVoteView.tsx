@@ -129,7 +129,7 @@ export function EarlyVoteView({ initialState }: { initialState: string | null })
 
   return (
     <div className="wrap mt mt-office-page mt-ev-page">
-      <ModeNav current="/midterms/early-vote" />
+      <ModeNav current="/elections/early-vote" />
       <header className="mt-hero">
         <h1>Early vote</h1>
         <span className="mt-kicker">{nation.data ? `${fmt(total)} ballots cast in ${states.length} states` : ""}</span>
@@ -189,7 +189,7 @@ export function EarlyVoteView({ initialState }: { initialState: string | null })
           <p className="muted small mt-source">
             Counts from <a href="https://civicapi.org/early-vote">civicAPI</a>, compiled from state and county election offices, which each report on their own schedule. These are ballots, not results: no votes are counted
             until polls close. Where civicAPI has no party for a state&apos;s ballots, the party counts are from{" "}
-            <a href="https://votes.decisiondeskhq.com/elections/2026-11-03">Decision Desk HQ</a>. <Link href="/midterms/credits">Sources and credits</Link>
+            <a href="https://votes.decisiondeskhq.com/elections/2026-11-03">Decision Desk HQ</a>. <Link href="/elections/credits">Sources and credits</Link>
           </p>
         </>
       )}

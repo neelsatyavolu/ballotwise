@@ -128,7 +128,7 @@ export function addLayers(map: MapLibre, url: string) {
     map.setPaintProperty(layer.id, "text-halo-color", "rgba(0, 0, 0, 0.75)");
     map.setPaintProperty(layer.id, "text-halo-width", 1.2);
   }
-  map.addSource(SOURCE, { type: "vector", url, attribution: "Results: New York Times, MIT Election Lab, VEST, California Statewide Database" });
+  map.addSource(SOURCE, { type: "vector", url, attribution: "Results: New York Times, MIT Election Lab, VEST, California Statewide Database, civicAPI, Redistricting Data Hub" });
 
   const vector = (id: string, sourceLayer: string, rest: Record<string, unknown>) =>
     ({ id, source: SOURCE, "source-layer": sourceLayer, ...rest }) as LayerSpecification;

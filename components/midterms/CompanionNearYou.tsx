@@ -21,9 +21,9 @@ export function CompanionNearYou({ races }: { races: readonly RaceSummary[] }) {
   const list = useMemo(() => (local ? ballotRaces(local, races) : []), [local, races]);
   const grid = useRef<HTMLUListElement>(null);
   useRotatingFit(grid, undefined, list.length > 0);
-  if (!user) return <p className="mt-cny-note">Sign in and add your address on <Link href="/midterms/near-you">Near you</Link> to see the races on your ballot here.</p>;
+  if (!user) return <p className="mt-cny-note">Sign in and add your address on <Link href="/elections/near-you">Near you</Link> to see the races on your ballot here.</p>;
   if (!live.data) return <p className="mt-cny-note muted">{live.error ?? "Loading your races…"}</p>;
-  if (!local) return <p className="mt-cny-note">Add your address on <Link href="/midterms/near-you">Near you</Link> to see the races on your ballot here.</p>;
+  if (!local) return <p className="mt-cny-note">Add your address on <Link href="/elections/near-you">Near you</Link> to see the races on your ballot here.</p>;
   return (
     <section className="mt-cny" aria-label="The races on your ballot">
       <div className="mt-section-head tight">

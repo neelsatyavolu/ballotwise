@@ -206,7 +206,7 @@ function BalanceMap({ office }: { office?: ChamberOffice }) {
       onFocus={(s) => {
         if (office === "house") return setFocus(s);
         const r = races.find((x) => x.state === s);
-        if (r) router.push(`/midterms/${r.id}`);
+        if (r) router.push(`/elections/${r.id}`);
       }}
       countyFills={null}
       raceId={null}
@@ -214,7 +214,7 @@ function BalanceMap({ office }: { office?: ChamberOffice }) {
       nationDistricts={districts}
       onPickNationDistrict={(key) => {
         const r = races.find((x) => `${x.state}-${x.district ?? 0}` === key);
-        if (r) router.push(`/midterms/${r.id}`);
+        if (r) router.push(`/elections/${r.id}`);
       }}
     />
   );
@@ -276,8 +276,8 @@ export function PanelBody({ panel }: { panel: Panel }) {
 
 /** Where a panel's header links: the race page or the chamber's forecast. */
 export function panelHref(p: Panel): string | null {
-  if (p.raceId) return `/midterms/${p.raceId}`;
-  if (p.office) return `/midterms/forecast/${p.office}`;
+  if (p.raceId) return `/elections/${p.raceId}`;
+  if (p.office) return `/elections/forecast/${p.office}`;
   return null;
 }
 

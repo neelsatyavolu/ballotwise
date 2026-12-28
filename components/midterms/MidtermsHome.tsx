@@ -122,7 +122,7 @@ function RaceMap({ races, updatedAt, source }: { races: RaceSummary[]; updatedAt
           ))}
         </div>
       </div>
-      <NationMap fills={fills} districts={office === "house"} label={`Map of 2026 ${office} races`} onPick={(key) => idByKey.has(key) && router.push(`/midterms/${idByKey.get(key)}`)} />
+      <NationMap fills={fills} districts={office === "house"} label={`Map of 2026 ${office} races`} onPick={(key) => idByKey.has(key) && router.push(`/elections/${idByKey.get(key)}`)} />
       {results ? (
         <p className="muted small mt-legend">
           <span><i style={{ background: "var(--rate-safe-d)" }} /> Dem won</span>
@@ -228,10 +228,10 @@ export function MidtermsHome({ initialState }: { initialState: string | null }) 
 
   return (
     <div className={`wrap mt${election.on ? " mt-el-on" : ""}`}>
-      <ModeNav current="/midterms" />
+      <ModeNav current="/elections" />
       <header className="mt-hero">
-        <h1>Midterms 2026</h1>
-        <span className="mt-kicker">{counting ? "Live results" : `Tuesday, Nov 3 · first polls close at ${formatTime(FIRST_CLOSE)}`}</span>
+        <h1>Elections</h1>
+        <span className="mt-kicker">{counting ? "2026 results" : `Tuesday, Nov 3 · first polls close at ${formatTime(FIRST_CLOSE)}`}</span>
         {data && (
           <span className="mt-updated small">
             <LiveDot at={data.fetchedAt} stale={data.stale} idle={!counting} /> {counting ? "" : "No votes counted yet · "}Checked <CheckedAgo at={data.fetchedAt} />
@@ -306,7 +306,7 @@ export function MidtermsHome({ initialState }: { initialState: string | null }) 
                   <h2>Star races to follow them here</h2>
                   <p>Sign in to keep a list of the races you care about, on any device.</p>
                   <p>
-                    <Link href="/signin?next=/midterms" className="btn">Sign in</Link>
+                    <Link href="/signin?next=/elections" className="btn">Sign in</Link>
                   </p>
                 </div>
               ) : mine.length === 0 ? (
@@ -322,7 +322,7 @@ export function MidtermsHome({ initialState }: { initialState: string | null }) 
               )}
               {favorites.guest && (
                 <p className="muted small">
-                  Your stars are saved in this browser. <Link href="/signin?next=/midterms">Sign in</Link> to keep them on every device; they&apos;ll move into your account.
+                  Your stars are saved in this browser. <Link href="/signin?next=/elections">Sign in</Link> to keep them on every device; they&apos;ll move into your account.
                 </p>
               )}
             </div>
@@ -346,7 +346,7 @@ export function MidtermsHome({ initialState }: { initialState: string | null }) 
           {tab === "all" && <AllRaces races={races} star={star} initialState={initialState} />}
 
           <p className="muted small mt-source">
-            <Link href="/midterms/credits">Sources and credits</Link>
+            <Link href="/elections/credits">Sources and credits</Link>
             <button type="button" className="mt-tour-replay" onClick={replayTour}>Take the tour</button>
           </p>
         </>

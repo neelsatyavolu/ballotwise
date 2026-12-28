@@ -27,9 +27,9 @@ import { ZoomMap, type Fill } from "./ZoomMap";
 type Column = Exclude<Office, "measure">;
 const count = (n: number) => `${n} race${n === 1 ? "" : "s"}`;
 const COLUMNS: { office: Column; title: string; href: string }[] = [
-  { office: "senate", title: "Senate", href: "/midterms/senate" },
-  { office: "house", title: "House", href: "/midterms/house" },
-  { office: "governor", title: "Governors", href: "/midterms/governor" },
+  { office: "senate", title: "Senate", href: "/elections/senate" },
+  { office: "house", title: "House", href: "/elections/house" },
+  { office: "governor", title: "Governors", href: "/elections/governor" },
 ];
 
 /**
@@ -121,7 +121,7 @@ function OfficeColumn({ office, title, href, data, forecast, results, star, stat
               </ul>
               <MapModeSwitch modes={mapModes.modes} mode={mode} onChange={setMapMode} note={view?.note} />
               <p className="small">
-                <Link href={`/midterms/${shown.id}`}>Full results and every county →</Link>
+                <Link href={`/elections/${shown.id}`}>Full results and every county →</Link>
               </p>
             </>
           )}
@@ -411,7 +411,7 @@ export function SideBySide() {
 
   return (
     <div className="wrap mt mt-sbs-page">
-      <ModeNav current="/midterms/side-by-side" />
+      <ModeNav current="/elections/side-by-side" />
       <h1 className="mt-sr">Senate, House and governors side by side</h1>
       <p className="muted small mt-sbs-note">Made for wide screens: widen the window, or open this on a large or ultrawide monitor, to see all three offices at once.</p>
       {error && <p className="error">{data ? `${error} Showing the last results we got.` : error}</p>}
@@ -451,7 +451,7 @@ export function SideBySide() {
           </aside>
         </div>
       )}
-      <p className="muted small mt-source"><Link href="/midterms/credits">Sources and credits</Link></p>
+      <p className="muted small mt-source"><Link href="/elections/credits">Sources and credits</Link></p>
     </div>
   );
 }

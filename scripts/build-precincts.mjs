@@ -1,4 +1,4 @@
-// Builds the past-results precinct maps (app/midterms/past): one PMTiles file per election, holding every precinct,
+// Builds the past-results precinct maps (app/elections/past): one PMTiles file per election, holding every precinct,
 // county and state with its votes, and a small summary per election for the sidebar.
 //
 //   node --max-old-space-size=32000 scripts/build-precincts.mjs [election id ...]

@@ -21,7 +21,7 @@ type Outcome = { name: string; side: Side | null; now: number; id: string };
 const GAMMA = "https://gamma-api.polymarket.com";
 const CLOB = "https://clob.polymarket.com";
 const KALSHI = "https://api.elections.kalshi.com/trade-api/v2";
-const HEADERS = { accept: "application/json", "user-agent": "Ballotwise/1.0 (+https://ballotwise.xanom.co/midterms)" };
+const HEADERS = { accept: "application/json", "user-agent": "Ballotwise/1.0 (+https://ballotwise.xanom.co/elections)" };
 /** Saved histories are reused this long before the markets are asked again. */
 const FRESH_MS = 5 * 60 * 1000;
 /** A source that fails keeps its last history this long, rather than vanishing from the panel. */

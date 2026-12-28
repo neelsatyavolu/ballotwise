@@ -19,7 +19,7 @@ Every candidate is researched by a separate request with the same template; ever
 - My ballot is a recurring checklist: the voter returns across an election season, marks races as voted, and the ballot rolls forward to the next election once one passes.
 - The values interview (about 10 minutes) feeds matches on every race.
 - Research takes minutes and runs in the background; pages poll and show live progress.
-- A separate live midterms tracker lives at `/midterms` with its own results-terminal styling and party colors; it is out of scope for the voter-guide redesign and keeps its look.
+- A separate live elections tracker lives at `/elections` (at `/midterms` until December 2026) with its own results-terminal styling and party colors; it is out of scope for the voter-guide redesign and keeps its look.
 
 ## Capabilities and Constraints
 - Next.js 16 on Cloudflare Workers (OpenNext), D1, Queues. Research on the user's own Grok or ChatGPT account.

@@ -348,7 +348,7 @@ export function officePolls(polls: readonly VoteHubPoll[], office: Office, races
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const HEADERS = { accept: "application/json", "user-agent": "Ballotwise/1.0 (+https://ballotwise.xanom.co/midterms)" };
+const HEADERS = { accept: "application/json", "user-agent": "Ballotwise/1.0 (+https://ballotwise.xanom.co/elections)" };
 
 async function getJson(url: string, retryDelays: readonly number[] = []): Promise<unknown> {
   for (let attempt = 0; ; attempt++) {

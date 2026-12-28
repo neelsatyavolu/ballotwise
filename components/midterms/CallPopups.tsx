@@ -157,7 +157,7 @@ export function CallPopups() {
           <p className="mt-callpop-kicker small">
             <b className={a.side ? `p-${a.side}` : "warn"}>{a.kicker}</b>
           </p>
-          <Link href={`/midterms/${a.raceId}`} className="mt-callpop-race" onClick={() => dismiss(a.id)}>
+          <Link href={`/elections/${a.raceId}`} className="mt-callpop-race" onClick={() => dismiss(a.id)}>
             {a.label}
           </Link>
           <p className="small">{a.body}</p>
@@ -168,7 +168,7 @@ export function CallPopups() {
       ))}
       <p className="mt-callpop-foot small">
         {more > 0 && (
-          <Link href="/midterms#latest-calls" className="muted">
+          <Link href="/elections#latest-calls" className="muted">
             +{more} more {more === 1 ? "call" : "calls"}
           </Link>
         )}

@@ -9,7 +9,7 @@ describe("isDocumentRequest", () => {
   it("seeds a browser page load and skips the app router's flight request", () => {
     expect(isDocumentRequest(headers({ "sec-fetch-dest": "document", accept: "text/html" }))).toBe(true);
     expect(isDocumentRequest(headers({ "sec-fetch-dest": "empty", accept: "*/*" }))).toBe(false);
-    expect(isDocumentRequest(headers({ "sec-fetch-dest": "document", "next-url": "/midterms" }))).toBe(false);
+    expect(isDocumentRequest(headers({ "sec-fetch-dest": "document", "next-url": "/elections" }))).toBe(false);
   });
 
   it("falls back to Accept when the browser sends no fetch metadata", () => {

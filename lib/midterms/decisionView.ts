@@ -139,8 +139,8 @@ const withIds = (drafts: Draft[]): Panel[] => drafts.map((d, i) => ({ ...d, id: 
 
 export const TEMPLATES = {
   senate: "Senate Dashboard",
-  house: "House Midterms",
-  midterm: "Midterm Dashboard",
+  house: "House Elections",
+  midterm: "Election Dashboard",
 } as const;
 export type TemplateId = keyof typeof TEMPLATES;
 
